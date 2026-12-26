@@ -33,7 +33,91 @@ function App() {
   else page = <HomePage profile={profile} />
   return <><header className="site-header"><div className="header-inner"><Brand profile={profile} /><nav className={`main-nav ${menuOpen ? 'open' : ''}`} aria-label="Navigasi utama">{links.map(([label, href]) => <a key={href} className={path === href ? 'active' : ''} href={href}>{label}</a>)}</nav><a className="header-cta" href="/kontak">Hubungi kami <ArrowUpRight size={16} /></a><button className="menu-toggle" aria-label={menuOpen ? 'Tutup menu' : 'Buka menu'} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button></div></header><main>{page}</main>{!isAdmin && <Footer profile={profile} />}</>
 }
+function TikTokIcon({ size = 20 }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" />
+    </svg>
+  )
+}
 
-function Footer({ profile }) { return <footer className="footer"><div className="footer-main wrap"><div className="footer-brand"><Brand profile={profile} /><p>{profile.tagline}</p><div className="socials"><a aria-label="Instagram" href="https://instagram.com" target="_blank" rel="noreferrer"><Instagram /></a><a aria-label="Facebook" href="https://facebook.com" target="_blank" rel="noreferrer"><Facebook /></a><a aria-label="YouTube" href="https://youtube.com" target="_blank" rel="noreferrer"><Youtube /></a></div></div><div><h3>Jelajahi</h3>{links.slice(1).map(([name, href]) => <a className="footer-link" key={href} href={href}>{name}</a>)}</div><div><h3>Hubungi kami</h3><p className="foot-contact"><MapPin size={16}/>{profile.alamat}</p>{profile.telepon && <p className="foot-contact"><Phone size={16}/>{profile.telepon}</p>}{profile.email && <p className="foot-contact"><Mail size={16}/>{profile.email}</p>}</div><div className="footer-note"><span className="eyebrow">MADRASAH BERKEMAJUAN</span><p>Belajar hari ini, tumbuh menjadi pemimpin esok hari.</p><a href="/profil">Kenali madrasah kami <ChevronRight size={15}/></a></div></div><div className="footer-bottom wrap"><span>© {new Date().getFullYear()} {profile.nama}. Hak cipta dilindungi.</span><a href="/masuk">Portal pengelola <ArrowUpRight size={13}/></a><span>Dikembangkan dengan semangat berkemajuan</span></div></footer> }
+function Footer({ profile }) {
+  return (
+    <footer className="footer">
+      <div className="footer-main wrap">
+        <div className="footer-brand">
+          <Brand profile={profile} />
+          <p>{profile.tagline}</p>
+          <div className="socials">
+            <a
+              aria-label="Instagram"
+              href="https://www.instagram.com/mtsmuhwaru/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Instagram />
+            </a>
+            <a
+              aria-label="Facebook"
+              href="https://www.facebook.com/mtsmuhwaru"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Facebook />
+            </a>
+            <a
+              aria-label="YouTube"
+              href="https://www.youtube.com/@matmuwa"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Youtube />
+            </a>
+            <a
+              aria-label="TikTok"
+              href="https://www.tiktok.com/@matmuwa"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <TikTokIcon />
+            </a>
+          </div>
+        </div>
+        <div>
+          <h3>Jelajahi</h3>
+          {links.slice(1).map(([name, href]) => (
+            <a className="footer-link" key={href} href={href}>{name}</a>
+          ))}
+        </div>
+        <div>
+          <h3>Hubungi kami</h3>
+          <p className="foot-contact"><MapPin size={16} />{profile.alamat}</p>
+          {profile.telepon && <p className="foot-contact"><Phone size={16} />{profile.telepon}</p>}
+          {profile.email && <p className="foot-contact"><Mail size={16} />{profile.email}</p>}
+        </div>
+        <div className="footer-note">
+          <span className="eyebrow">MADRASAH BERKEMAJUAN</span>
+          <p>Belajar hari ini, tumbuh menjadi pemimpin esok hari.</p>
+          <a href="/profil">Kenali madrasah kami <ChevronRight size={15} /></a>
+        </div>
+      </div>
+      <div className="footer-bottom wrap">
+        <span>© {new Date().getFullYear()} {profile.nama}. Hak cipta dilindungi.</span>
+        <a href="/masuk">Portal pengelola <ArrowUpRight size={13} /></a>
+        <span>Dikembangkan dengan semangat berkemajuan</span>
+      </div>
+    </footer>
+  )
+}
 
 createRoot(document.getElementById('root')).render(<React.StrictMode><App /></React.StrictMode>)
