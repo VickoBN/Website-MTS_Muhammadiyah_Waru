@@ -27,26 +27,27 @@ import { LoginPage, DashboardPage } from "./kelola.jsx";
 import "./style.css";
 
 export const defaults = {
-  nama: "MTs Muhammadiyah Waru",
-  nama_singkat: "MTs MUWARU",
-  organisasi_induk: "Pimpinan Cabang Muhammadiyah Waru",
-  tagline: "Berilmu, Berakhlak, Berkemajuan",
+  nama: "MTs Muhammadiyah Waru Baki Sukoharjo",
+  nama_singkat: "MTs Muhammadiyah Waru",
+  organisasi_induk: "Yayasan Muhammadiyah",
+  tagline: "Bertaqwa, Cerdas, Trampil, Disiplin, Sehat, Berwawasan Lingkungan dan Cinta Tanah Air",
   tentang:
-    "Menyelenggarakan pendidikan Islam yang unggul, membentuk generasi berkarakter dan siap menghadapi masa depan.",
-  sejarah: "",
-  visi: "Menjadi madrasah yang unggul dalam ilmu pengetahuan, berakhlak mulia, dan berkemajuan.",
-  misi: "Menyelenggarakan pendidikan yang berkualitas\nMengembangkan karakter Islami dan kepemimpinan\nMendorong prestasi dan kreativitas peserta didik",
-  alamat: "Waru, Sidoarjo, Jawa Timur",
-  telepon: "",
-  email: "",
-  jam_layanan: "Senin – Jumat, 07.00 – 15.00",
-  gambar_hero: "",
+    "Madrasah Tsanawiyah Muhammadiyah Waru berdiri di tanah milik Yayasan Muhammadiyah seluas 790 m² di Dukuh Waru, Kecamatan Baki, Sukoharjo. Didirikan untuk mencerdaskan putra bangsa yang terampil, cerdas, dan bertaqwa serta menghasilkan kader muslim yang tangguh dan ulet.",
+  sejarah:
+    "Didirikan oleh Yayasan Muhammadiyah pada Januari 1968 dan mulai beroperasi pada tahun 1974. Memperoleh status 'Disamakan' berdasarkan Keputusan Kepala Kantor Wilayah Departemen Agama Provinsi Jawa Tengah Nomor: Wk/5a/PP.005/840/2000 pada tanggal 12 Maret 2000.",
+  visi: "Bertaqwa, Cerdas, Trampil, Disiplin, Sehat, Berwawasan Lingkungan dan Cinta Tanah Air",
+  misi: "Meningkatkan ketaqwaan serta terbentuknya jiwa dan perilaku islami.\nMengembangkan Pembelajaran Aktif, Inovatif, Kreatif, Menyenangkan dan Islami (PAIKEMI)\nMeningkatkan mutu pendidikan di bidang akademik dan non akademik\nMelestarikan dan mengembangkan olah raga, seni, dan budaya\nMeningkatkan keterampilan dalam IPTEK\nMenanamkan sikap disiplin dalam kehidupan sehari-hari\nMewujudkan lingkungan sekolah yang aman, asri, indah, produktif, dan inovatif\nMampu mengembangkan sikap dan kepribadian untuk bangsa dan negara",
+  alamat: "Waru RT 04/V, Baki, Sukoharjo",
+  telepon: "(0271) 7890679",
+  email: "mts.waru@yahoo.com",
+  jam_layanan: "Senin - Jumat, 07.00 - 15.00",
+  gambar_hero: "/hero.jpeg",
   angka1_label: "Peserta didik",
-  angka1_nilai: "500+",
-  angka2_label: "Tenaga pendidik",
-  angka2_nilai: "35+",
-  angka3_label: "Tahun mendidik",
-  angka3_nilai: "25+",
+  angka1_nilai: "204",
+  angka2_label: "Guru & tenaga kependidikan",
+  angka2_nilai: "24",
+  angka3_label: "Berdiri sejak",
+  angka3_nilai: "1968",
 };
 
 const links = [

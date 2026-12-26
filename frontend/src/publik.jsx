@@ -26,8 +26,9 @@ const dateFormat = (value) =>
 const contentOf = (result) =>
   Array.isArray(result) ? result : result?.results || [];
 
+const fallbackHero = "/hero.jpeg";
 const fallbackImage =
-  "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1400&q=85";
+  "/hero.jpeg";
 
 function Loading() {
   return (
@@ -117,15 +118,19 @@ export function HomePage({ profile }) {
       <section className="hero">
         <img
           className="hero-bg"
-          src={mediaUrl(profile.gambar_hero) || fallbackImage}
-          alt="Suasana belajar di madrasah"
+          src={
+            profile.gambar_hero && profile.gambar_hero.startsWith("http")
+              ? mediaUrl(profile.gambar_hero)
+              : "/hero.jpeg"
+          }
+          alt="Suasana belajar di MTs Muhammadiyah Waru"
         />
         <div className="hero-shade" />
         <div className="wrap hero-inner">
           <div className="hero-text">
             <span className="hero-kicker">
               <span />
-              MADRASAH BERKEMAJUAN · SIDOARJO
+              MTs MUHAMMADIYAH WARU · SUKOHARJO
             </span>
             <h1>
               Membentuk generasi
@@ -136,7 +141,7 @@ export function HomePage({ profile }) {
             </h1>
             <p>
               {profile.tagline ||
-                "Ruang tumbuh bagi generasi yang berani bermimpi dan siap memberi arti."}
+                "Bertaqwa, Cerdas, Trampil, Disiplin, Sehat, Berwawasan Lingkungan dan Cinta Tanah Air"}
             </p>
             <div className="hero-actions">
               <a className="btn btn-light" href="/profil">
@@ -166,11 +171,15 @@ export function HomePage({ profile }) {
           {[1, 2, 3].map((n) => (
             <div className="stat" key={n}>
               <strong>
-                {profile[`angka${n}_nilai`] || ["500+", "35+", "25+"][n - 1]}
+                {profile[`angka${n}_nilai`] || ["204", "24", "1968"][n - 1]}
               </strong>
               <span>
                 {profile[`angka${n}_label`] ||
-                  ["Peserta didik", "Tenaga pendidik", "Tahun mendidik"][n - 1]}
+                  [
+                    "Peserta didik",
+                    "Guru & tenaga kependidikan",
+                    "Berdiri sejak",
+                  ][n - 1]}
               </span>
             </div>
           ))}
@@ -189,7 +198,7 @@ export function HomePage({ profile }) {
         <div className="intro-label">
           <span className="eyebrow">SELAMAT DATANG</span>
           <span className="vertical-note">
-            MTs MUHAMMADIYAH WARU · SEJAK AWAL UNTUK MASA DEPAN
+            MTs MUHAMMADIYAH WARU · SEJAK 1968 UNTUK MASA DEPAN
           </span>
         </div>
         <div className="intro-copy">
@@ -324,7 +333,11 @@ export function ProfilePage({ profile }) {
       <section className="section wrap profile-layout">
         <div className="profile-image">
           <img
-            src={mediaUrl(profile.gambar_hero) || fallbackImage}
+            src={
+              profile.gambar_hero && profile.gambar_hero.startsWith("http")
+                ? mediaUrl(profile.gambar_hero)
+                : "/hero.jpeg"
+            }
             alt={profile.nama}
           />
           <span>Belajar · Bertumbuh · Berkemajuan</span>
