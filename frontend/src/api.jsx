@@ -48,11 +48,21 @@ export async function api(path, options = {}) {
       ? JSON.stringify(body)
       : body;
 
-  const response = await fetch(url, {
-    ...rest,
-    headers: requestHeaders,
-    body: requestBody,
-  });
+  let response;
+  try {
+    response = await fetch(url, {
+      ...rest,
+      headers: requestHeaders,
+      body: requestBody,
+    });
+  } catch (error) {
+    if (error instanceof TypeError) {
+      throw new Error(
+        "Server belum dapat dijangkau. Pastikan layanan backend sedang aktif, lalu coba lagi.",
+      );
+    }
+    throw error;
+  }
 
   if (response.status === 204) return null;
 

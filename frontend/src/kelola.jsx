@@ -350,8 +350,14 @@ export function DashboardPage() {
   const unread = allMessages.filter((m) => !m.sudah_dibaca).length;
 
   useEffect(() => {
+    if (!token.get()) {
+      location.replace("/masuk");
+      return;
+    }
+
     if ((news.error || messages.error || "").toLowerCase().includes("token")) {
       token.clear();
+      location.replace("/masuk");
     }
   }, [news.error, messages.error]);
 
