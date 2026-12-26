@@ -62,7 +62,7 @@ function Brand({ profile }) {
   return (
     <a className="brand" href="/" aria-label="Beranda MTs Muhammadiyah Waru">
       <img
-        src="/Muhammadiyah.webp"
+        src="/Muhammadiyah.svg"
         alt="Logo Muhammadiyah"
         className="brand-logo"
         style={{
