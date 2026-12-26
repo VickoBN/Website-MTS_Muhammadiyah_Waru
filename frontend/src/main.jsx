@@ -1,0 +1,39 @@
+import React, { useEffect, useState } from 'react'
+import { createRoot } from 'react-dom/client'
+import { ArrowUpRight, Menu, X, Instagram, Facebook, Youtube, MapPin, Phone, Mail, ChevronRight } from 'lucide-react'
+import { API_URL, api, mediaUrl } from './api.jsx'
+import { HomePage, ProfilePage, ServicesPage, ServiceDetailPage, NewsPage, NewsDetailPage, AgendaPage, ContactPage } from './publik.jsx'
+import { LoginPage, DashboardPage } from './kelola.jsx'
+import './style.css'
+
+export const defaults = { nama: 'MTs Muhammadiyah Waru', nama_singkat: 'MTs MUWARU', organisasi_induk: 'Pimpinan Cabang Muhammadiyah Waru', tagline: 'Berilmu, Berakhlak, Berkemajuan', tentang: 'Menyelenggarakan pendidikan Islam yang unggul, membentuk generasi berkarakter dan siap menghadapi masa depan.', sejarah: '', visi: 'Menjadi madrasah yang unggul dalam ilmu pengetahuan, berakhlak mulia, dan berkemajuan.', misi: 'Menyelenggarakan pendidikan yang berkualitas\nMengembangkan karakter Islami dan kepemimpinan\nMendorong prestasi dan kreativitas peserta didik', alamat: 'Waru, Sidoarjo, Jawa Timur', telepon: '', email: '', jam_layanan: 'Senin – Jumat, 07.00 – 15.00', gambar_hero: '', angka1_label: 'Peserta didik', angka1_nilai: '500+', angka2_label: 'Tenaga pendidik', angka2_nilai: '35+', angka3_label: 'Tahun mendidik', angka3_nilai: '25+' }
+const links = [['Beranda','/'],['Profil','/profil'],['Layanan','/layanan'],['Berita','/berita'],['Agenda','/agenda'],['Kontak','/kontak']]
+
+function Brand({ profile }) { return <a className="brand" href="/" aria-label="Beranda MTs Muhammadiyah Waru"><span className="brand-mark" aria-label="Logo Persyarikatan Muhammadiyah"><span>☾</span><i>✦</i></span><span className="brand-copy"><strong>{profile.nama_singkat || 'MTs MUWARU'}</strong><small>{profile.nama || defaults.nama}</small></span></a> }
+
+function App() {
+  const [profile, setProfile] = useState(defaults)
+  const [path, setPath] = useState(location.pathname)
+  const [menuOpen, setMenuOpen] = useState(false)
+  useEffect(() => { api('/api/profil/').then(value => value && setProfile({ ...defaults, ...value })).catch(() => {}) }, [])
+  useEffect(() => { const pop = () => { setPath(location.pathname); setMenuOpen(false) }; addEventListener('popstate', pop); return () => removeEventListener('popstate', pop) }, [])
+  useEffect(() => { const click = event => { const link = event.target.closest('a[href]'); if (!link || link.origin !== location.origin || link.target === '_blank') return; event.preventDefault(); history.pushState({}, '', link.href); setPath(location.pathname); setMenuOpen(false); scrollTo({ top: 0, behavior: 'instant' }) }; document.addEventListener('click', click); return () => document.removeEventListener('click', click) }, [])
+  const navigate = next => { history.pushState({}, '', next); setPath(next); scrollTo({ top: 0, behavior: 'instant' }) }
+  const isAdmin = path === '/masuk' || path.startsWith('/kelola')
+  let page
+  if (path === '/masuk') page = <LoginPage onLogin={() => navigate('/kelola')} />
+  else if (path.startsWith('/kelola')) page = <DashboardPage />
+  else if (path === '/profil') page = <ProfilePage profile={profile} />
+  else if (path === '/layanan') page = <ServicesPage />
+  else if (path.startsWith('/layanan/')) page = <ServiceDetailPage slug={decodeURIComponent(path.split('/').pop())} />
+  else if (path === '/berita') page = <NewsPage />
+  else if (path.startsWith('/berita/')) page = <NewsDetailPage slug={decodeURIComponent(path.split('/').pop())} />
+  else if (path === '/agenda') page = <AgendaPage />
+  else if (path === '/kontak') page = <ContactPage profile={profile} />
+  else page = <HomePage profile={profile} />
+  return <><header className="site-header"><div className="header-inner"><Brand profile={profile} /><nav className={`main-nav ${menuOpen ? 'open' : ''}`} aria-label="Navigasi utama">{links.map(([label, href]) => <a key={href} className={path === href ? 'active' : ''} href={href}>{label}</a>)}</nav><a className="header-cta" href="/kontak">Hubungi kami <ArrowUpRight size={16} /></a><button className="menu-toggle" aria-label={menuOpen ? 'Tutup menu' : 'Buka menu'} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button></div></header><main>{page}</main>{!isAdmin && <Footer profile={profile} />}</>
+}
+
+function Footer({ profile }) { return <footer className="footer"><div className="footer-main wrap"><div className="footer-brand"><Brand profile={profile} /><p>{profile.tagline}</p><div className="socials"><a aria-label="Instagram" href="https://instagram.com" target="_blank" rel="noreferrer"><Instagram /></a><a aria-label="Facebook" href="https://facebook.com" target="_blank" rel="noreferrer"><Facebook /></a><a aria-label="YouTube" href="https://youtube.com" target="_blank" rel="noreferrer"><Youtube /></a></div></div><div><h3>Jelajahi</h3>{links.slice(1).map(([name, href]) => <a className="footer-link" key={href} href={href}>{name}</a>)}</div><div><h3>Hubungi kami</h3><p className="foot-contact"><MapPin size={16}/>{profile.alamat}</p>{profile.telepon && <p className="foot-contact"><Phone size={16}/>{profile.telepon}</p>}{profile.email && <p className="foot-contact"><Mail size={16}/>{profile.email}</p>}</div><div className="footer-note"><span className="eyebrow">MADRASAH BERKEMAJUAN</span><p>Belajar hari ini, tumbuh menjadi pemimpin esok hari.</p><a href="/profil">Kenali madrasah kami <ChevronRight size={15}/></a></div></div><div className="footer-bottom wrap"><span>© {new Date().getFullYear()} {profile.nama}. Hak cipta dilindungi.</span><a href="/masuk">Portal pengelola <ArrowUpRight size={13}/></a><span>Dikembangkan dengan semangat berkemajuan</span></div></footer> }
+
+createRoot(document.getElementById('root')).render(<React.StrictMode><App /></React.StrictMode>)
