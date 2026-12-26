@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -15,42 +15,42 @@ import {
   Search,
   Trash2,
   X,
-} from 'lucide-react'
-import { api, mediaUrl, token, useApi, useJudul } from './api.jsx'
+} from "lucide-react";
+import { api, mediaUrl, token, useApi, useJudul } from "./api.jsx";
 
-const rows = (value) => (Array.isArray(value) ? value : value?.results || [])
+const rows = (value) => (Array.isArray(value) ? value : value?.results || []);
 
 const dateText = (value) =>
   value
-    ? new Date(value).toLocaleDateString('id-ID', {
-        day: 'numeric',
-        month: 'short',
-        year: 'numeric',
+    ? new Date(value).toLocaleDateString("id-ID", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
       })
-    : '—'
+    : "—";
 
 export function LoginPage({ onLogin }) {
-  useJudul('Masuk pengelola')
-  const [form, setForm] = useState({ username: '', password: '' })
-  const [state, setState] = useState({ loading: false, error: '' })
+  useJudul("Masuk pengelola");
+  const [form, setForm] = useState({ username: "", password: "" });
+  const [state, setState] = useState({ loading: false, error: "" });
 
   const submit = async (event) => {
-    event.preventDefault()
-    setState({ loading: true, error: '' })
+    event.preventDefault();
+    setState({ loading: true, error: "" });
     try {
-      const result = await api('/api/auth/token/', {
-        method: 'POST',
+      const result = await api("/api/auth/token/", {
+        method: "POST",
         body: form,
-      })
-      token.set(result.access, result.refresh)
-      onLogin()
+      });
+      token.set(result.access, result.refresh);
+      onLogin();
     } catch (error) {
       setState({
         loading: false,
-        error: error.message || 'Nama pengguna atau kata sandi tidak sesuai.',
-      })
+        error: error.message || "Nama pengguna atau kata sandi tidak sesuai.",
+      });
     }
-  }
+  };
 
   return (
     <section className="login-page">
@@ -105,8 +105,11 @@ export function LoginPage({ onLogin }) {
 
           {state.error && <div className="error-box">{state.error}</div>}
 
-          <button className="btn btn-green login-submit" disabled={state.loading}>
-            {state.loading ? 'Memeriksa akun…' : 'Masuk'}
+          <button
+            className="btn btn-green login-submit"
+            disabled={state.loading}
+          >
+            {state.loading ? "Memeriksa akun…" : "Masuk"}
             <ArrowRight size={16} />
           </button>
 
@@ -120,48 +123,54 @@ export function LoginPage({ onLogin }) {
         </span>
       </div>
     </section>
-  )
+  );
 }
 
 function NewsEditor({ item, close, saved }) {
   const [form, setForm] = useState({
-    judul: item?.judul || '',
-    ringkasan: item?.ringkasan || '',
-    isi: item?.isi || '',
+    judul: item?.judul || "",
+    ringkasan: item?.ringkasan || "",
+    isi: item?.isi || "",
     tanggal_terbit: item?.tanggal_terbit
       ? new Date(item.tanggal_terbit).toISOString().slice(0, 16)
       : new Date().toISOString().slice(0, 16),
-    status: item?.status || 'draf',
-  })
-  const [image, setImage] = useState(null)
-  const [busy, setBusy] = useState(false)
-  const [error, setError] = useState('')
+    status: item?.status || "draf",
+  });
+  const [image, setImage] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
 
-  const field = (e) => setForm({ ...form, [e.target.name]: e.target.value })
+  const field = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
   const submit = async (e) => {
-    e.preventDefault()
-    setBusy(true)
-    setError('')
+    e.preventDefault();
+    setBusy(true);
+    setError("");
 
-    const body = new FormData()
+    const body = new FormData();
     Object.entries(form).forEach(([key, value]) =>
-      body.append(key, key === 'tanggal_terbit' ? new Date(value).toISOString() : value)
-    )
-    if (image) body.append('gambar_sampul', image)
+      body.append(
+        key,
+        key === "tanggal_terbit" ? new Date(value).toISOString() : value,
+      ),
+    );
+    if (image) body.append("gambar_sampul", image);
 
     try {
-      await api(item ? `/api/kelola/berita/${item.id}/` : '/api/kelola/berita/', {
-        method: item ? 'PATCH' : 'POST',
-        auth: true,
-        body,
-      })
-      saved()
+      await api(
+        item ? `/api/kelola/berita/${item.id}/` : "/api/kelola/berita/",
+        {
+          method: item ? "PATCH" : "POST",
+          auth: true,
+          body,
+        },
+      );
+      saved();
     } catch (err) {
-      setBusy(false)
-      setError(err.message)
+      setBusy(false);
+      setError(err.message);
     }
-  }
+  };
 
   return (
     <div
@@ -172,7 +181,7 @@ function NewsEditor({ item, close, saved }) {
         <div className="modal-title">
           <div>
             <span className="eyebrow">RUANG REDAKSI</span>
-            <h2>{item ? 'Sunting berita' : 'Tulis berita baru'}</h2>
+            <h2>{item ? "Sunting berita" : "Tulis berita baru"}</h2>
           </div>
           <button
             type="button"
@@ -206,7 +215,8 @@ function NewsEditor({ item, close, saved }) {
             onChange={field}
           />
           <small>
-            Ringkasan singkat yang tampil pada kartu berita (maks. 300 karakter).
+            Ringkasan singkat yang tampil pada kartu berita (maks. 300
+            karakter).
           </small>
         </label>
 
@@ -247,8 +257,8 @@ function NewsEditor({ item, close, saved }) {
             <b>
               {image?.name ||
                 (item?.gambar_sampul
-                  ? 'Pilih gambar untuk mengganti sampul'
-                  : 'Pilih gambar sampul')}
+                  ? "Pilih gambar untuk mengganti sampul"
+                  : "Pilih gambar sampul")}
             </b>
             <small>JPG, PNG, atau WebP</small>
           </span>
@@ -274,74 +284,76 @@ function NewsEditor({ item, close, saved }) {
             Batal
           </button>
           <button className="btn btn-green" disabled={busy}>
-            {busy ? 'Menyimpan…' : 'Simpan berita'}
+            {busy ? "Menyimpan…" : "Simpan berita"}
             <ArrowRight size={15} />
           </button>
         </div>
       </form>
     </div>
-  )
+  );
 }
 
 export function DashboardPage() {
-  useJudul('Dashboard pengelola')
-  const [tab, setTab] = useState('berita')
-  const [editor, setEditor] = useState(null)
-  const [notice, setNotice] = useState('')
-  const [search, setSearch] = useState('')
+  useJudul("Dashboard pengelola");
+  const [tab, setTab] = useState("berita");
+  const [editor, setEditor] = useState(null);
+  const [notice, setNotice] = useState("");
+  const [search, setSearch] = useState("");
 
-  const news = useApi('/api/kelola/berita/', { auth: true })
-  const messages = useApi('/api/kelola/pesan/', { auth: true })
+  const news = useApi("/api/kelola/berita/", { auth: true });
+  const messages = useApi("/api/kelola/pesan/", { auth: true });
 
   const logout = () => {
-    token.clear()
-    location.assign('/masuk')
-  }
+    token.clear();
+    location.assign("/masuk");
+  };
 
   const saveDone = async () => {
-    setEditor(null)
-    setNotice('Perubahan berita tersimpan.')
-    await news.refresh()
-  }
+    setEditor(null);
+    setNotice("Perubahan berita tersimpan.");
+    await news.refresh();
+  };
 
   const remove = async (item) => {
-    if (!window.confirm(`Hapus berita “${item.judul}”?`)) return
+    if (!window.confirm(`Hapus berita “${item.judul}”?`)) return;
     try {
       await api(`/api/kelola/berita/${item.id}/`, {
-        method: 'DELETE',
+        method: "DELETE",
         auth: true,
-      })
-      setNotice('Berita berhasil dihapus.')
-      news.refresh()
+      });
+      setNotice("Berita berhasil dihapus.");
+      news.refresh();
     } catch (error) {
-      setNotice(error.message)
+      setNotice(error.message);
     }
-  }
+  };
 
   const markRead = async (message) => {
     try {
       await api(`/api/kelola/pesan/${message.id}/`, {
-        method: 'PATCH',
+        method: "PATCH",
         auth: true,
         body: { sudah_dibaca: true },
-      })
-      messages.refresh()
+      });
+      messages.refresh();
     } catch (error) {
-      setNotice(error.message)
+      setNotice(error.message);
     }
-  }
+  };
 
   const allNews = rows(news.data).filter((item) =>
-    `${item.judul} ${item.ringkasan}`.toLowerCase().includes(search.toLowerCase())
-  )
-  const allMessages = rows(messages.data)
-  const unread = allMessages.filter((m) => !m.sudah_dibaca).length
+    `${item.judul} ${item.ringkasan}`
+      .toLowerCase()
+      .includes(search.toLowerCase()),
+  );
+  const allMessages = rows(messages.data);
+  const unread = allMessages.filter((m) => !m.sudah_dibaca).length;
 
   useEffect(() => {
-    if ((news.error || messages.error || '').toLowerCase().includes('token')) {
-      token.clear()
+    if ((news.error || messages.error || "").toLowerCase().includes("token")) {
+      token.clear();
     }
-  }, [news.error, messages.error])
+  }, [news.error, messages.error]);
 
   return (
     <div className="dashboard">
@@ -359,15 +371,15 @@ export function DashboardPage() {
 
         <div className="dash-menu-label">RUANG KERJA</div>
         <button
-          className={tab === 'berita' ? 'selected' : ''}
-          onClick={() => setTab('berita')}
+          className={tab === "berita" ? "selected" : ""}
+          onClick={() => setTab("berita")}
         >
           <FileText />
           Berita
         </button>
         <button
-          className={tab === 'pesan' ? 'selected' : ''}
-          onClick={() => setTab('pesan')}
+          className={tab === "pesan" ? "selected" : ""}
+          onClick={() => setTab("pesan")}
         >
           <Mail />
           Pesan masuk
@@ -407,15 +419,17 @@ export function DashboardPage() {
             <div>
               <span className="eyebrow">DASHBOARD · MTs MUHAMMADIYAH WARU</span>
               <h1>
-                {tab === 'berita' ? 'Selamat bekerja.' : 'Pesan dari pengunjung.'}
+                {tab === "berita"
+                  ? "Selamat bekerja."
+                  : "Pesan dari pengunjung."}
               </h1>
               <p>
-                {tab === 'berita'
-                  ? 'Kelola kabar dan cerita yang dibagikan kepada komunitas.'
-                  : 'Tanggapi pertanyaan dari keluarga madrasah.'}
+                {tab === "berita"
+                  ? "Kelola kabar dan cerita yang dibagikan kepada komunitas."
+                  : "Tanggapi pertanyaan dari keluarga madrasah."}
               </p>
             </div>
-            {tab === 'berita' && (
+            {tab === "berita" && (
               <button className="btn btn-green" onClick={() => setEditor({})}>
                 <Plus size={17} /> Tulis berita
               </button>
@@ -426,27 +440,30 @@ export function DashboardPage() {
             <div className="notice">
               <Check size={17} />
               {notice}
-              <button aria-label="Tutup notifikasi" onClick={() => setNotice('')}>
+              <button
+                aria-label="Tutup notifikasi"
+                onClick={() => setNotice("")}
+              >
                 <X size={16} />
               </button>
             </div>
           )}
 
-          {tab === 'berita' ? (
+          {tab === "berita" ? (
             <>
               <div className="dash-metrics">
                 <div>
                   <span>
                     <FileText size={18} /> Total berita
                   </span>
-                  <b>{news.loading ? '—' : rows(news.data).length}</b>
+                  <b>{news.loading ? "—" : rows(news.data).length}</b>
                   <small>Semua status</small>
                 </div>
                 <div>
                   <span>
                     <Bell size={18} /> Pesan belum dibaca
                   </span>
-                  <b>{messages.loading ? '—' : unread}</b>
+                  <b>{messages.loading ? "—" : unread}</b>
                   <small>Dari pengunjung website</small>
                 </div>
                 <div>
@@ -514,13 +531,13 @@ export function DashboardPage() {
                             <td>
                               <span
                                 className={`status-pill ${
-                                  item.status === 'terbit'
-                                    ? 'published'
-                                    : 'draft'
+                                  item.status === "terbit"
+                                    ? "published"
+                                    : "draft"
                                 }`}
                               >
                                 <i />
-                                {item.status === 'terbit' ? 'Terbit' : 'Draf'}
+                                {item.status === "terbit" ? "Terbit" : "Draf"}
                               </span>
                             </td>
                             <td>
@@ -567,7 +584,7 @@ export function DashboardPage() {
               <div className="panel-heading">
                 <div>
                   <h2>
-                    Pesan masuk{' '}
+                    Pesan masuk{" "}
                     <span className="panel-count">{allMessages.length}</span>
                   </h2>
                   <p>Tandai sudah dibaca untuk menyelesaikan tindak lanjut.</p>
@@ -583,7 +600,7 @@ export function DashboardPage() {
                   {allMessages.map((message) => (
                     <article
                       className={`message-row ${
-                        !message.sudah_dibaca ? 'unread' : ''
+                        !message.sudah_dibaca ? "unread" : ""
                       }`}
                       key={message.id}
                     >
@@ -639,5 +656,5 @@ export function DashboardPage() {
         />
       )}
     </div>
-  )
+  );
 }
