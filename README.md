@@ -1,6 +1,6 @@
 ﻿# Website MTs Muhammadiyah Waru
 
-> **Catatan pengisian:** lengkapi bagian bertanda `[ISI ...]` sebelum README ini dikumpulkan. Data tersebut belum tersedia di repository, jadi tidak diisi dengan perkiraan.
+> **Catatan pengisian:** lengkapi bagian bertanda `[ISI ...]` sebelum README ini dikumpulkan. Informasi izin, identitas anggota, domain produksi, dan DNS belum disebutkan di sumber yang tersedia.
 
 ## Identitas anggota
 
@@ -13,23 +13,61 @@
 
 | Atribut | Keterangan |
 | --- | --- |
-| Nama | MTs Muhammadiyah Waru Baki Sukoharjo |
+| Nama | MTs. Muhammadiyah Waru Baki Sukoharjo |
 | Jenis | AUM pendidikan (Madrasah Tsanawiyah) |
-| Wilayah | Dukuh Waru, Kecamatan Baki, Kabupaten Sukoharjo, Jawa Tengah |
-| Organisasi induk | [ISI organisasi induk yang dikonfirmasi, misalnya PCM/PDM terkait] |
+| Wilayah | Waru RT 04/V, Dukuh Waru, Kecamatan Baki, Kabupaten Sukoharjo, Jawa Tengah |
+| Organisasi induk | Yayasan Muhammadiyah (nama yayasan sesuai dokumen; tingkatan PRM/PCM/PDM tidak disebutkan dan perlu dikonfirmasi) |
 
-Informasi profil di atas mengikuti data seed proyek. Pastikan nama organisasi induk dan wilayah administrasi sudah dikonfirmasi oleh pengurus sebelum penilaian.
+### Ringkasan profil dari dokumen
+
+| Atribut | Data pada dokumen |
+| --- | --- |
+| Nomor Statistik | 121233110009 |
+| Status sekolah | Swasta |
+| Akreditasi | B (Baik) |
+| Tahun didirikan | 1968 |
+| Tahun mulai beroperasi | 1974 |
+| Status tanah | Hak milik/wakaf; dokumen menyebut sertifikat/akte |
+| Luas tanah | 790 m² |
+| Status bangunan | Milik pribadi |
+| Luas bangunan | 630 m² |
+| Sejarah status | Status “Disamakan” berdasarkan SK Kanwil Departemen Agama Jawa Tengah No. Wk/5a/PP.005/840/2000 tanggal 12 Maret 2000 |
+| Data siswa | 204 siswa pada pembaruan 11 November 2019 |
+
+**Visi:** “Bertaqwa, Cerdas, Trampil, Disiplin, Sehat, Berwawasan Lingkungan dan Cinta Tanah Air”.
+
+**Misi:**
+
+1. Meningkatkan ketaqwaan serta terbentuknya jiwa dan perilaku islami.
+2. Mengembangkan Pembelajaran Aktif, Inovatif, Kreatif, Menyenangkan dan Islami (PAIKEMI).
+3. Meningkatkan mutu pendidikan di bidang akademik dan non akademik.
+4. Melestarikan dan mengembangkan olah raga, seni, dan budaya.
+5. Meningkatkan keterampilan dalam IPTEK.
+6. Menanamkan sikap disiplin dalam kehidupan sehari-hari.
+7. Mewujudkan lingkungan sekolah yang aman, asri, indah, produktif, dan inovatif.
+8. Mampu mengembangkan sikap dan kepribadian untuk bangsa dan negara.
+
+Program yang tercantum: Reguler, Tahfidz, dan Multimedia. Fasilitas yang tercantum meliputi 12 ruang kelas, kantor, mushola, ruang BK, kamar mandi putra/putri, lapangan futsal dan voli, laboratorium komputer, ruang TU, ruang kepala, kamar mandi guru, koperasi, UKS, dan parkir.
+
+Pengurus inti yang disebut dalam dokumen:
+
+| Jabatan | Nama |
+| --- | --- |
+| Ketua | Muh Nur Hasan Al Fathoni, S.S., M.Pd.I |
+| Waka Kurikulum | Ambar Ratno Suryonugroho, M.Eng., M.Pd |
+| Waka Kesiswaan | Seri Susanto, S.Pd |
+| Waka Humas | Drs. Salimul Hadi |
+| Waka Sarpras | Purwanto, S.Pd |
+| Bendahara | Sri Prabandani, S.Ag |
 
 ### Sumber data dan izin
 
-| Data | Sumber yang tercatat | Tautan/bukti | Pengurus pemberi izin |
-| --- | --- | --- | --- |
-| Nama, jenis, sejarah, visi, misi, alamat, telepon, email, angka profil | Data yang dimasukkan pada `backend/sekolah_app/management/commands/seed_data.py` | [ISI URL sumber resmi atau bukti konfirmasi langsung] | [ISI nama dan jabatan; tulis “belum dicatat” sampai izin dikonfirmasi] |
-| Pengurus dan jabatan | Daftar seed di `backend/sekolah_app/management/commands/seed_data.py` | [ISI URL sumber resmi atau bukti konfirmasi langsung] | [ISI nama dan jabatan; tulis “belum dicatat” sampai izin dikonfirmasi] |
-| Prestasi peserta didik | Tautan Instagram yang dicantumkan di data seed | Tabel tautan berikut | [ISI nama dan jabatan pemberi izin publikasi, jika ada] |
-| Program Reguler, Tahfidz, dan Multimedia | Data seed pada `backend/sekolah_app/management/commands/seed_data.py` | [ISI URL sumber resmi atau bukti konfirmasi langsung] | [ISI nama dan jabatan; tulis “belum dicatat” sampai izin dikonfirmasi] |
+| Data | Sumber | Pengurus pemberi izin |
+| --- | --- | --- |
+| Identitas sekolah, nomor statistik, status, akreditasi, alamat, sejarah, visi-misi, pengurus, data guru/siswa, program, dan fasilitas | Dokumen yang diberikan: `PROFIL MTS MUHAMMADIYAH WARU.docx`; salinan data aplikasi juga tercatat di `backend/sekolah_app/management/commands/seed_data.py` | Tidak disebutkan di dokumen; konfirmasi dan isi nama/jabatan pemberi izin sebelum publikasi |
+| Berita/prestasi peserta didik | Tautan Instagram yang dicantumkan di `backend/sekolah_app/management/commands/seed_data.py` | Tidak disebutkan di data seed; konfirmasi izin publikasi kepada pengurus |
 
-Sumber berita yang dicatat pada seed proyek:
+Sumber berita/prestasi yang dicatat pada seed proyek:
 
 | Berita | Tautan sumber |
 | --- | --- |
@@ -37,7 +75,7 @@ Sumber berita yang dicatat pada seed proyek:
 | Juara 3 Bulutangkis KejurKab Sukoharjo | [Instagram](https://www.instagram.com/reel/Dd-uClipDht/) |
 | Juara 1 KejurKab Sukoharjo | [Instagram](https://www.instagram.com/reel/Dd6nvsMpmbH/) |
 
-Jangan menganggap pencantuman tautan sebagai bukti izin. Catat nama pengurus dan bentuk izin setelah dikonfirmasi.
+Pencantuman data dalam dokumen atau tautan sumber tidak dengan sendirinya membuktikan izin publikasi. Catat nama pengurus dan bentuk izin setelah dikonfirmasi.
 
 ## Kode yang digunakan ulang dari Tugas 1
 
