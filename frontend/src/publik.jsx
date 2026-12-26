@@ -2,15 +2,15 @@ import React, { useState } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
+  BookOpen,
   CalendarDays,
+  ChevronLeft,
+  ChevronRight,
   MapPin,
   Search,
   Send,
   Sparkles,
   Users,
-  BookOpen,
-  ChevronLeft,
-  ChevronRight,
 } from "lucide-react";
 import { api, mediaUrl, useApi, useJudul } from "./api.jsx";
 
@@ -22,10 +22,13 @@ const dateFormat = (value) =>
         year: "numeric",
       }).format(new Date(value))
     : "";
+
 const contentOf = (result) =>
   Array.isArray(result) ? result : result?.results || [];
+
 const fallbackImage =
   "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1400&q=85";
+
 function Loading() {
   return (
     <div className="loading">
@@ -34,6 +37,7 @@ function Loading() {
     </div>
   );
 }
+
 function ErrorBox({ message }) {
   return (
     <div className="error-box">
@@ -41,6 +45,7 @@ function ErrorBox({ message }) {
     </div>
   );
 }
+
 function PageIntro({ eyebrow, title, text }) {
   return (
     <section className="page-intro">
@@ -52,6 +57,7 @@ function PageIntro({ eyebrow, title, text }) {
     </section>
   );
 }
+
 function SectionHeading({ eyebrow, title, text, href, link }) {
   return (
     <div className="section-heading">
@@ -68,6 +74,7 @@ function SectionHeading({ eyebrow, title, text, href, link }) {
     </div>
   );
 }
+
 function NewsCard({ item, featured = false }) {
   return (
     <a
@@ -104,6 +111,7 @@ export function HomePage({ profile }) {
   const news = useApi("/api/berita/");
   const services = useApi("/api/layanan/");
   const agenda = useApi("/api/agenda/?waktu=akan-datang");
+
   return (
     <>
       <section className="hero">
@@ -152,6 +160,7 @@ export function HomePage({ profile }) {
           01 <span /> 04
         </div>
       </section>
+
       <section className="stats-strip">
         <div className="wrap stats-inner">
           {[1, 2, 3].map((n) => (
@@ -175,6 +184,7 @@ export function HomePage({ profile }) {
           </div>
         </div>
       </section>
+
       <section className="section wrap intro-section">
         <div className="intro-label">
           <span className="eyebrow">SELAMAT DATANG</span>
@@ -184,7 +194,8 @@ export function HomePage({ profile }) {
         </div>
         <div className="intro-copy">
           <h2>
-            Pendidikan yang menumbuhkan <em>lebih dari sekadar pengetahuan.</em>
+            Pendidikan yang menumbuhkan{" "}
+            <em>lebih dari sekadar pengetahuan.</em>
           </h2>
           <p>{profile.tentang}</p>
           <a className="text-link" href="/profil">
@@ -208,6 +219,7 @@ export function HomePage({ profile }) {
           </div>
         </div>
       </section>
+
       <section className="section soft-section">
         <div className="wrap">
           <SectionHeading
@@ -249,6 +261,7 @@ export function HomePage({ profile }) {
           </div>
         </div>
       </section>
+
       <section className="section wrap">
         <SectionHeading
           eyebrow="KABAR MADRASAH"
@@ -267,6 +280,7 @@ export function HomePage({ profile }) {
         </div>
         {news.error && <ErrorBox message={news.error} />}
       </section>
+
       <section className="cta-band">
         <div className="wrap cta-inner">
           <div>
@@ -299,6 +313,7 @@ export function HomePage({ profile }) {
 
 export function ProfilePage({ profile }) {
   useJudul("Profil");
+
   return (
     <>
       <PageIntro
@@ -344,6 +359,7 @@ export function ProfilePage({ profile }) {
 export function ServicesPage() {
   useJudul("Layanan");
   const q = useApi("/api/layanan/");
+
   return (
     <>
       <PageIntro
@@ -390,11 +406,11 @@ export function ServicesPage() {
 export function ServiceDetailPage({ slug }) {
   const q = useApi(`/api/layanan/${encodeURIComponent(slug)}/`);
   useJudul(q.data?.nama || "Layanan");
-  return q.loading ? (
-    <Loading />
-  ) : q.error ? (
-    <ErrorBox message={q.error} />
-  ) : (
+
+  if (q.loading) return <Loading />;
+  if (q.error) return <ErrorBox message={q.error} />;
+
+  return (
     <>
       <PageIntro
         eyebrow="LAYANAN MADRASAH"
@@ -427,10 +443,14 @@ export function NewsPage() {
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(1);
   useJudul("Berita");
+
   const q = useApi(
-    `/api/berita/?page=${page}${query ? `&search=${encodeURIComponent(query)}` : ""}`,
+    `/api/berita/?page=${page}${
+      query ? `&search=${encodeURIComponent(query)}` : ""
+    }`
   );
   const items = contentOf(q.data);
+
   return (
     <>
       <PageIntro
@@ -456,6 +476,7 @@ export function NewsPage() {
           />
           <button className="btn btn-green">Cari</button>
         </form>
+
         {q.loading ? (
           <Loading />
         ) : q.error ? (
@@ -504,11 +525,11 @@ export function NewsPage() {
 export function NewsDetailPage({ slug }) {
   const q = useApi(`/api/berita/${encodeURIComponent(slug)}/`);
   useJudul(q.data?.judul || "Berita");
-  return q.loading ? (
-    <Loading />
-  ) : q.error ? (
-    <ErrorBox message={q.error} />
-  ) : (
+
+  if (q.loading) return <Loading />;
+  if (q.error) return <ErrorBox message={q.error} />;
+
+  return (
     <>
       <PageIntro
         eyebrow={`BERITA · ${dateFormat(q.data.tanggal_terbit)}`}
@@ -539,6 +560,7 @@ export function NewsDetailPage({ slug }) {
 export function AgendaPage() {
   useJudul("Agenda");
   const q = useApi("/api/agenda/");
+
   return (
     <>
       <PageIntro
@@ -601,7 +623,9 @@ export function ContactPage({ profile }) {
     error: "",
     success: false,
   });
+
   const change = (e) => setForm({ ...form, [e.target.name]: e.target.value });
+
   const submit = async (e) => {
     e.preventDefault();
     setState({ loading: true, error: "", success: false });
@@ -613,6 +637,7 @@ export function ContactPage({ profile }) {
       setState({ loading: false, error: error.message, success: false });
     }
   };
+
   return (
     <>
       <PageIntro
@@ -666,12 +691,18 @@ export function ContactPage({ profile }) {
             </div>
           )}
         </div>
+
         <form className="contact-form" onSubmit={submit}>
           <span className="eyebrow">KIRIM PESAN</span>
           <div className="form-two">
             <label>
               Nama
-              <input required name="nama" value={form.nama} onChange={change} />
+              <input
+                required
+                name="nama"
+                value={form.nama}
+                onChange={change}
+              />
             </label>
             <label>
               Email

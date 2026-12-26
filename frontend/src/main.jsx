@@ -61,10 +61,18 @@ const links = [
 function Brand({ profile }) {
   return (
     <a className="brand" href="/" aria-label="Beranda MTs Muhammadiyah Waru">
-      <span className="brand-mark" aria-label="Logo Persyarikatan Muhammadiyah">
-        <span>☾</span>
-        <i>✦</i>
-      </span>
+      <img
+        src="/Muhammadiyah.webp"
+        alt="Logo Muhammadiyah"
+        className="brand-logo"
+        style={{
+          width: 44,
+          height: 44,
+          objectFit: "contain",
+          display: "block",
+          flexShrink: 0,
+        }}
+      />
       <span className="brand-copy">
         <strong>{profile.nama_singkat || "MTs MUWARU"}</strong>
         <small>{profile.nama || defaults.nama}</small>
@@ -77,6 +85,7 @@ function App() {
   const [profile, setProfile] = useState(defaults);
   const [path, setPath] = useState(location.pathname);
   const [menuOpen, setMenuOpen] = useState(false);
+
   useEffect(() => {
     api("/api/profil/")
       .then((value) => value && setProfile({ ...defaults, ...value }))
@@ -138,6 +147,7 @@ function App() {
   else if (path === "/agenda") page = <AgendaPage />;
   else if (path === "/kontak") page = <ContactPage profile={profile} />;
   else page = <HomePage profile={profile} />;
+
   return (
     <>
       <header className="site-header">
@@ -174,6 +184,7 @@ function App() {
     </>
   );
 }
+
 function TikTokIcon({ size = 20 }) {
   return (
     <svg
@@ -285,5 +296,5 @@ function Footer({ profile }) {
 createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <App />
-  </React.StrictMode>,
+  </React.StrictMode>
 );
