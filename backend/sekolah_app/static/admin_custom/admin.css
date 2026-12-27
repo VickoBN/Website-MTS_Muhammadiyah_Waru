@@ -1,0 +1,488 @@
+/* =========================================================
+   MTs Muhammadiyah Waru - Custom Django Admin Theme
+   ========================================================= */
+
+html[data-theme="light"],
+html[data-theme="dark"],
+:root {
+  --primary: #005b3b;
+  --secondary: #00472e;
+  --accent: #e8b339;
+  --primary-fg: #ffffff;
+
+  --body-fg: #12211b;
+  --body-bg: #f4f6f5;
+  --body-quiet-color: #5a6b64;
+  --body-medium-color: #2f4039;
+  --body-loud-color: #0b1612;
+
+  --header-color: #12211b;
+  --header-branding-color: #005b3b;
+  --header-bg: #ffffff;
+  --header-link-color: #12211b;
+
+  --breadcrumbs-fg: #d7ede4;
+  --breadcrumbs-link-fg: #ffffff;
+  --breadcrumbs-bg: #005b3b;
+
+  --link-fg: #005b3b;
+  --link-hover-color: #003d27;
+  --link-selected-fg: #00472e;
+
+  --hairline-color: #e6ece9;
+  --border-color: #cfd9d4;
+
+  --error-fg: #ba2121;
+  --darkened-bg: #ffffff;
+  --selected-bg: #e7f1ec;
+  --selected-row: #eef7f3;
+
+  --button-fg: #ffffff;
+  --button-bg: #005b3b;
+  --button-hover-bg: #00472e;
+  --default-button-bg: #00472e;
+  --default-button-hover-bg: #003522;
+  --close-button-bg: #6b7b74;
+  --close-button-hover-bg: #4b5953;
+  --delete-button-bg: #ba2121;
+  --delete-button-hover-bg: #991a1a;
+
+  --object-tools-fg: #ffffff;
+  --object-tools-bg: #005b3b;
+  --object-tools-hover-bg: #00472e;
+
+  color-scheme: light !important;
+}
+
+/* Pastikan mode gelap otomatis sistem tidak menimpa warna */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --primary: #005b3b;
+    --body-fg: #12211b;
+    --body-bg: #f4f6f5;
+    --darkened-bg: #ffffff;
+    --hairline-color: #e6ece9;
+    --border-color: #cfd9d4;
+    --breadcrumbs-bg: #005b3b;
+    --breadcrumbs-link-fg: #ffffff;
+    --link-fg: #005b3b;
+    --link-hover-color: #003d27;
+    color-scheme: light !important;
+  }
+}
+
+body {
+  background: var(--body-bg) !important;
+  color: var(--body-fg) !important;
+}
+
+/* HEADER PUTIH BERSIH */
+#header {
+  background: #ffffff !important;
+  color: var(--body-fg) !important;
+  border-bottom: 1px solid var(--hairline-color) !important;
+  padding: 12px 32px !important;
+}
+
+#site-name a:link,
+#site-name a:visited {
+  color: #12211b !important;
+  font-weight: 700 !important;
+  font-size: 1.15rem !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none !important;
+}
+
+#site-name img {
+  height: 30px;
+  width: auto;
+}
+
+#user-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--body-quiet-color) !important;
+  font-size: 0.78rem !important;
+  text-transform: none !important;
+}
+
+#user-tools a,
+#logout-form button {
+  border-bottom: none !important;
+  text-decoration: none !important;
+  font-weight: 600 !important;
+}
+
+#user-tools .btn-lihat-web,
+#user-tools .btn-lihat-web:link,
+#user-tools .btn-lihat-web:visited {
+  background: #005b3b !important;
+  color: #ffffff !important;
+  padding: 7px 14px !important;
+  border-radius: 999px !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#user-tools .btn-ganti-sandi {
+  background: #f0f4f2 !important;
+  color: #12211b !important;
+  padding: 7px 14px !important;
+  border-radius: 999px !important;
+  border: 1px solid var(--border-color) !important;
+}
+
+/* Sembunyikan toggle dark mode */
+.theme-toggle {
+  display: none !important;
+}
+
+/* BREADCRUMBS HIJAU */
+ol.breadcrumbs,
+div.breadcrumbs {
+  background: var(--breadcrumbs-bg) !important;
+  color: var(--breadcrumbs-fg) !important;
+  padding: 10px 32px !important;
+}
+
+ol.breadcrumbs a,
+div.breadcrumbs a {
+  color: #ffffff !important;
+}
+
+/* KARTU MODUL & TABEL */
+.module,
+fieldset.module,
+.inline-group {
+  background: #ffffff !important;
+  border: 1px solid var(--hairline-color) !important;
+  border-radius: 14px !important;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+.module h2,
+.module h2 a:link,
+.module h2 a:visited,
+.module caption,
+.module caption a:link,
+.module caption a:visited,
+.module caption a.section:link,
+.module caption a.section:visited,
+.inline-group h2 {
+  background: #005b3b !important;
+  color: #ffffff !important;
+  padding: 11px 16px !important;
+  font-weight: 600 !important;
+}
+
+#content-related {
+  background: transparent !important;
+}
+
+#content-related .module {
+  background: #ffffff !important;
+}
+
+#content-related .module h2 {
+  background: #005b3b !important;
+  color: #ffffff !important;
+  border-bottom: none !important;
+}
+
+/* INPUT & SELECT */
+input:not([type]),
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="url"],
+input[type="number"],
+input[type="tel"],
+textarea,
+select,
+.vTextField {
+  border: 1px solid var(--border-color) !important;
+  border-radius: 8px !important;
+  padding: 7px 10px !important;
+  background-color: #ffffff !important;
+  color: var(--body-fg) !important;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none !important;
+  border-color: #005b3b !important;
+  box-shadow: 0 0 0 3px rgba(0, 91, 59, 0.12) !important;
+}
+
+/* TOMBOL & SUBMIT ROW */
+.submit-row {
+  background: #ffffff !important;
+  border: 1px solid var(--hairline-color) !important;
+  border-radius: 14px !important;
+  padding: 14px 18px !important;
+}
+
+.button,
+input[type="submit"],
+input[type="button"],
+.submit-row input,
+a.button {
+  border-radius: 999px !important;
+  padding: 8px 18px !important;
+  font-weight: 600 !important;
+}
+
+/* PERBAIKAN BAR AKSI & TOMBOL BERJALAN */
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 14px !important;
+}
+
+.actions label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.actions select {
+  height: auto !important;
+  min-height: 32px !important;
+  padding: 4px 10px !important;
+  line-height: 1.4 !important;
+  border-radius: 6px !important;
+  border: 1px solid #cfd9d4 !important;
+  background-color: #ffffff !important;
+  color: #12211b !important;
+  font-size: 0.85rem !important;
+}
+
+.actions .button {
+  height: auto !important;
+  min-height: 32px !important;
+  padding: 4px 12px !important;
+  line-height: 1.4 !important;
+  border-radius: 6px !important;
+  background: #f4f6f5 !important;
+  color: #12211b !important;
+  border: 1px solid #cfd9d4 !important;
+  box-shadow: none !important;
+  font-weight: 500 !important;
+  cursor: pointer;
+}
+
+.actions .button:hover {
+  background: #e6ece9 !important;
+}
+
+/* WARNA TEKS PUTIH PADA KOTAK "HAK AKSES TERPILIH" */
+.selector-chosen-title,
+.selector-chosen-title label,
+.selector-chosen-title .helptext,
+.selector-chosen-title p,
+.selector-chosen-title span {
+  color: #ffffff !important;
+}
+
+.selector-chosen .list-footer-display,
+.selector-available .list-footer-display,
+.selector-chooseall,
+.selector-clearall {
+  background: #005b3b !important;
+  color: #ffffff !important;
+  border-radius: 6px !important;
+  padding: 5px 12px !important;
+}
+
+/* BANNER & AKSI CEPAT DI INDEX */
+.admin-hero-banner {
+  background: linear-gradient(135deg, #005b3b 0%, #0b4a33 100%);
+  color: #ffffff;
+  padding: 22px 26px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.admin-hero-banner img {
+  width: 54px;
+  height: 54px;
+  background: #ffffff;
+  padding: 6px;
+  border-radius: 12px;
+}
+
+.admin-quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.admin-quick-actions a {
+  background: #005b3b;
+  color: #ffffff !important;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none !important;
+}
+
+.admin-quick-actions a:hover {
+  background: #00472e;
+}
+
+/* HALAMAN LOGIN ADMIN */
+body.login {
+  background: linear-gradient(135deg, #dff2e8 0%, #c8e9d8 100%) !important;
+  min-height: 100vh;
+}
+
+.login #container {
+  background: #ffffff !important;
+  border: 1px solid #d7e7de !important;
+  border-radius: 16px !important;
+  box-shadow: 0 12px 32px rgba(0, 91, 59, 0.12) !important;
+  overflow: hidden;
+  width: 420px !important;
+  max-width: 92vw !important;
+  margin: 100px auto !important;
+}
+
+/* Header login putih agar logo Muhammadiyah hijau tidak menyatu */
+.login #header {
+  background: #ffffff !important;
+  color: #005b3b !important;
+  border-bottom: 1px solid #e6ece9 !important;
+  padding: 20px 24px !important;
+  display: flex;
+  justify-content: center;
+}
+
+.login #site-name {
+  margin: 0 !important;
+}
+
+.login #site-name a:link,
+.login #site-name a:visited {
+  color: #12211b !important;
+  font-size: 1.05rem !important;
+  font-weight: 700 !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap !important;
+}
+
+.login #site-name img {
+  height: 36px !important;
+  width: auto !important;
+  flex-shrink: 0;
+}
+
+.login #content {
+  padding: 24px 28px 28px !important;
+}
+
+/* Hilangkan kotak border di sekitar tombol Masuk & buat full width */
+.login .submit-row {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 16px 0 0 0 !important;
+  margin: 0 !important;
+}
+
+.login .submit-row input[type="submit"] {
+  width: 100% !important;
+  background: #005b3b !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 999px !important;
+  padding: 11px 16px !important;
+  font-size: 0.95rem !important;
+  font-weight: 600 !important;
+  cursor: pointer;
+}
+
+.login .submit-row input[type="submit"]:hover {
+  background: #00472e !important;
+}
+
+/* =========================================================
+   Dashboard Layout: Full-width Banner + 60% / 40% Kolom
+   ========================================================= */
+
+.dashboard #content {
+  width: auto !important;
+  max-width: none !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 60%) minmax(0, 40%) !important;
+  gap: 20px 24px !important;
+  align-items: start !important;
+  padding: 24px 32px !important;
+  box-sizing: border-box !important;
+}
+
+/* Sembunyikan tulisan "Administrasi situs" di halaman dashboard (semua versi Django) */
+.dashboard #content > h1,
+.dashboard #content h1,
+.dashboard .titles-and-tools,
+.dashboard .titles {
+  display: none !important;
+}
+
+/* Banner hijau dan Tombol Aksi Cepat membentang penuh (Baris atas) */
+.dashboard #content > .admin-hero-banner,
+.dashboard #content > .admin-quick-actions {
+  grid-column: 1 / -1 !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+/* Kolom kiri (60%): AUTENTIKASI & SEKOLAH_APP */
+.dashboard #content-main {
+  grid-column: 1 !important;
+  float: none !important;
+  width: 100% !important;
+  margin: 0 !important;
+  min-width: 0 !important;
+}
+
+/* Kolom kanan (40%): Tindakan terbaru */
+.dashboard #content-related {
+  grid-column: 2 !important;
+  float: none !important;
+  width: 100% !important;
+  margin: 0 !important;
+  min-width: 0 !important;
+}
+
+/* Hapus margin kanan bawaan colMS */
+.dashboard .colMS {
+  margin-right: 0 !important;
+}
+
+/* Responsif untuk layar kecil / HP */
+@media (max-width: 960px) {
+  .dashboard #content {
+    grid-template-columns: 1fr !important;
+    padding: 18px 16px !important;
+  }
+
+  .dashboard #content-main,
+  .dashboard #content-related {
+    grid-column: 1 !important;
+  }
+}

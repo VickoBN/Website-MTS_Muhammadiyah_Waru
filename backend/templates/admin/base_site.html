@@ -1,0 +1,46 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | Admin MTs Muhammadiyah Waru{% endblock %}
+
+{% block extrahead %}
+  {{ block.super }}
+  <link rel="icon" type="image/svg+xml" href="{% static 'admin_custom/Muhammadiyah.svg' %}">
+  <link rel="shortcut icon" type="image/svg+xml" href="{% static 'admin_custom/Muhammadiyah.svg' %}">
+{% endblock %}
+
+{% block extrastyle %}
+  {{ block.super }}
+  <link rel="stylesheet" href="{% static 'admin_custom/admin.css' %}">
+{% endblock %}
+
+{% block branding %}
+<div id="site-name">
+  <a href="{% url 'admin:index' %}">
+    <img src="{% static 'admin_custom/Muhammadiyah.svg' %}" alt="Logo Muhammadiyah">
+    <span>Admin MTs Muhammadiyah Waru</span>
+  </a>
+</div>
+{% endblock %}
+
+{% block welcome-msg %}
+  <span class="user-greeting">Selamat datang, <strong>{% firstof user.get_short_name user.get_username %}</strong>.</span>
+{% endblock %}
+
+{% block userlinks %}
+  <a href="http://localhost:3000" target="_blank" class="btn-lihat-web">
+    Lihat Website
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;">
+      <line x1="7" y1="17" x2="17" y2="7"></line>
+      <polyline points="7 7 17 7 17 17"></polyline>
+    </svg>
+  </a>
+  {% if user.has_usable_password %}
+    <a href="{% url 'admin:password_change' %}" class="btn-ganti-sandi">Ganti sandi</a>
+  {% endif %}
+  <form id="logout-form" method="post" action="{% url 'admin:logout' %}" style="display:inline;">
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{% url 'admin:login' %}">
+    <button type="submit" style="background:none;border:none;color:#5a6b64;cursor:pointer;font-weight:600;">KELUAR</button>
+  </form>
+{% endblock %}

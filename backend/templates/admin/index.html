@@ -1,0 +1,21 @@
+{% extends "admin/index.html" %}
+{% load static %}
+
+{% block content %}
+<div class="admin-hero-banner">
+  <img src="{% static 'admin_custom/Muhammadiyah.svg' %}" alt="Logo">
+  <div>
+    <h2 style="margin:0;color:#fff;">Selamat datang, {{ user.username }}</h2>
+    <p style="margin:4px 0 0;opacity:0.9;">Kelola konten website MTs Muhammadiyah Waru dari satu tempat.</p>
+  </div>
+</div>
+
+<div class="admin-quick-actions">
+  <a href="{% url 'admin:sekolah_app_berita_add' %}">+ Tulis berita</a>
+  <a href="{% url 'admin:sekolah_app_agenda_add' %}">+ Tambah agenda</a>
+  <a href="{% url 'admin:sekolah_app_layanan_add' %}">+ Tambah layanan</a>
+  <a href="{% url 'admin:sekolah_app_pengurus_add' %}">+ Tambah pengurus</a>
+</div>
+
+{{ block.super }}
+{% endblock %}
