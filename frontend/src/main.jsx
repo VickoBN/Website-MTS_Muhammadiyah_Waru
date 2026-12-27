@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
+  ArrowRight,
   ArrowUpRight,
   Menu,
   X,
@@ -169,7 +170,7 @@ function App() {
             ))}
           </nav>
           <a className="header-cta" href="/kontak">
-            Hubungi kami <ArrowUpRight size={16} />
+            Hubungi Kami <ArrowRight size={15} />
           </a>
           <button
             className="menu-toggle"

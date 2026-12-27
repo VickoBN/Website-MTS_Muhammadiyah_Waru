@@ -1,3 +1,137 @@
+/* =========================================================
+   HEADER / NAVBAR GAYA MODERN (FULL WIDTH + PIL MELENGKUNG)
+   ========================================================= */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #ffffff;
+  border-bottom: 1px solid #eef2ef;
+}
+
+.header-inner {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 14px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.brand-copy {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-copy strong {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #0b2e21;
+  line-height: 1.15;
+}
+
+.brand-copy small {
+  font-size: 0.7rem;
+  color: #6b7b74;
+  line-height: 1.2;
+}
+
+/* Wadah Menu Tengah (Persegi Panjang Melengkung / Pil) */
+.main-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #ffffff;
+  border: 1px solid #eceee9;
+  border-radius: 999px;
+  padding: 6px 14px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.025);
+}
+
+.main-nav a {
+  position: relative;
+  padding: 8px 14px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #5f6f68;
+  text-decoration: none;
+  border-radius: 999px;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease;
+  white-space: nowrap;
+}
+
+.main-nav a:hover {
+  color: #005b3b;
+}
+
+/* Menu Aktif + Garis Bawah Hijau Kecil */
+.main-nav a.active {
+  color: #0b2e21;
+  font-weight: 700;
+}
+
+.main-nav a.active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 2px;
+  transform: translateX(-50%);
+  width: 24px;
+  height: 3px;
+  border-radius: 999px;
+  background: #005b3b;
+}
+
+/* Tombol Hubungi Kami Kanan (Pil Hijau Tanpa Bintang) */
+.header-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #004d34;
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 12px 22px;
+  border-radius: 999px;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.header-cta:hover {
+  background: #003826;
+  transform: translateY(-1px);
+}
+
+/* Tombol Menu Mobile */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: 1px solid #dfe6e2;
+  border-radius: 10px;
+  padding: 8px;
+  color: #0b2e21;
+  cursor: pointer;
+}
+
+/* =========================================================
+   HERO & HALAMAN UTAMA
+   ========================================================= */
 .hero {
   position: relative;
   min-height: 595px;
@@ -899,4 +1033,232 @@
   border: 1px dashed #dce5dc;
   color: #77867b;
   font-size: 12px;
+}
+
+/* =========================================================
+   PIMPINAN UTAMA / KEPALA MADRASAH TSANAWIYAH
+   ========================================================= */
+.pimpinan-section {
+  margin-bottom: 64px;
+}
+
+.ketua-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.ketua-card {
+  background: #f3f5f4;
+  border: 1px solid #e6ebe5;
+  border-radius: 20px;
+  padding: 28px 34px;
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+.ketua-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 36px rgba(30, 62, 43, 0.1);
+  border-color: #cfe0d5;
+  background: #ffffff;
+}
+
+.ketua-photo {
+  width: 240px;
+  height: 240px;
+  flex-shrink: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #e4ede7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ketua-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.ketua-card:hover .ketua-photo img {
+  transform: scale(1.04);
+}
+
+.ketua-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.ketua-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #5f6f68;
+}
+
+.ketua-info h3 {
+  font: 700 clamp(22px, 2.6vw, 32px)/1.25 var(--serif);
+  color: #12211b;
+  margin: 0;
+}
+
+.periode-badge {
+  background: #005b3b;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+
+/* =========================================================
+   KARTU PENGURUS & WAKIL KEPALA
+   ========================================================= */
+.pengurus-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.pengurus-card {
+  background: #fff;
+  border: 1px solid #e6ebe5;
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.pengurus-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 34px rgba(30, 62, 43, 0.1);
+  border-color: #cfe0d5;
+}
+
+.pengurus-photo {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: #edf4ed;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pengurus-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.pengurus-card:hover .pengurus-photo img {
+  transform: scale(1.04);
+}
+
+.pengurus-avatar-fallback {
+  color: var(--green);
+  opacity: 0.65;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pengurus-info {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.pengurus-info h3 {
+  font: 700 15px/1.4 var(--serif);
+  margin: 0;
+  color: #203b2e;
+}
+
+.pengurus-jabatan {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--green);
+}
+
+.pengurus-periode {
+  font-size: 10px;
+  color: #78847b;
+}
+
+/* =========================================================
+   RESPONSIF UNTUK TABLET & HP
+   ========================================================= */
+@media (max-width: 960px) {
+  .header-inner {
+    padding: 12px 18px;
+  }
+
+  .header-cta {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .main-nav {
+    position: absolute;
+    top: 100%;
+    left: 16px;
+    right: 16px;
+    flex-direction: column;
+    align-items: stretch;
+    border-radius: 16px;
+    padding: 12px;
+    margin-top: 8px;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.08);
+    display: none;
+  }
+
+  .main-nav.open {
+    display: flex;
+  }
+
+  .main-nav a.active::after {
+    display: none;
+  }
+
+  .main-nav a.active {
+    background: #eef6f1;
+    color: #005b3b;
+  }
+}
+
+@media (max-width: 720px) {
+  .ketua-card {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+    gap: 20px;
+  }
+
+  .ketua-photo {
+    width: 100%;
+    height: 260px;
+  }
 }

@@ -27,8 +27,7 @@ const contentOf = (result) =>
   Array.isArray(result) ? result : result?.results || [];
 
 const fallbackHero = "/hero.jpeg";
-const fallbackImage =
-  "/hero.jpeg";
+const fallbackImage = "/hero.jpeg";
 
 function Loading() {
   return (
@@ -121,7 +120,7 @@ export function HomePage({ profile }) {
           src={
             profile.gambar_hero && profile.gambar_hero.startsWith("http")
               ? mediaUrl(profile.gambar_hero)
-              : "/hero.jpeg"
+              : fallbackHero
           }
           alt="Suasana belajar di MTs Muhammadiyah Waru"
         />
@@ -322,6 +321,17 @@ export function HomePage({ profile }) {
 
 export function ProfilePage({ profile }) {
   useJudul("Profil");
+  const pengurus = useApi("/api/pengurus/");
+  const items = contentOf(pengurus.data);
+
+  // Pisahkan Kepala Madrasah Tsanawiyah (juga tetap membaca jabatan "Ketua" jika belum diubah di admin)
+  const isKepalaMadrasah = (jabatan) => {
+    const j = (jabatan || "").toLowerCase();
+    return j.includes("kepala") || j.includes("ketua");
+  };
+
+  const kepalaMadrasah = items.filter((item) => isKepalaMadrasah(item.jabatan));
+  const lainnya = items.filter((item) => !isKepalaMadrasah(item.jabatan));
 
   return (
     <>
@@ -336,7 +346,7 @@ export function ProfilePage({ profile }) {
             src={
               profile.gambar_hero && profile.gambar_hero.startsWith("http")
                 ? mediaUrl(profile.gambar_hero)
-                : "/hero.jpeg"
+                : fallbackHero
             }
             alt={profile.nama}
           />
@@ -363,6 +373,107 @@ export function ProfilePage({ profile }) {
                 <li key={i}>{line}</li>
               ))}
           </ul>
+        </div>
+      </section>
+
+      <section className="section soft-section">
+        <div className="wrap">
+          {pengurus.loading ? (
+            <Loading />
+          ) : pengurus.error ? (
+            <ErrorBox message={pengurus.error} />
+          ) : items.length === 0 ? (
+            <div className="empty-state">Data pengurus belum tersedia.</div>
+          ) : (
+            <>
+              {/* BAGIAN PIMPINAN UTAMA / KEPALA MADRASAH TSANAWIYAH */}
+              {kepalaMadrasah.length > 0 && (
+                <div className="pimpinan-section">
+                  <div className="section-heading">
+                    <div>
+                      <span className="eyebrow">PIMPINAN UTAMA</span>
+                      <h2>Kepala Madrasah Tsanawiyah</h2>
+                      {kepalaMadrasah[0].periode && (
+                        <p>Periode {kepalaMadrasah[0].periode}</p>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="ketua-list">
+                    {kepalaMadrasah.map((item) => (
+                      <article className="ketua-card" key={item.id}>
+                        <div className="ketua-photo">
+                          {item.foto ? (
+                            <img
+                              src={mediaUrl(item.foto)}
+                              alt={item.nama}
+                              loading="lazy"
+                            />
+                          ) : (
+                            <div className="pengurus-avatar-fallback">
+                              <Users size={48} />
+                            </div>
+                          )}
+                        </div>
+                        <div className="ketua-info">
+                          <span className="ketua-label">
+                            KEPALA MADRASAH TSANAWIYAH
+                          </span>
+                          <h3>{item.nama}</h3>
+                          {item.periode && (
+                            <span className="periode-badge">
+                              Periode {item.periode}
+                            </span>
+                          )}
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* BAGIAN PENGURUS & WAKIL KEPALA */}
+              {lainnya.length > 0 && (
+                <div className="pengurus-lain-section">
+                  <SectionHeading
+                    eyebrow="JAJARAN PENGURUS"
+                    title="Pengurus & Wakil Kepala Madrasah"
+                    text="Mengenal jajaran wakil kepala dan pengurus MTs Muhammadiyah Waru."
+                  />
+                  <div className="pengurus-grid">
+                    {lainnya.map((item) => (
+                      <article className="pengurus-card" key={item.id}>
+                        <div className="pengurus-photo">
+                          {item.foto ? (
+                            <img
+                              src={mediaUrl(item.foto)}
+                              alt={item.nama}
+                              loading="lazy"
+                            />
+                          ) : (
+                            <div className="pengurus-avatar-fallback">
+                              <Users size={38} />
+                            </div>
+                          )}
+                        </div>
+                        <div className="pengurus-info">
+                          <h3>{item.nama}</h3>
+                          <span className="pengurus-jabatan">
+                            {item.jabatan}
+                          </span>
+                          {item.periode && (
+                            <span className="pengurus-periode">
+                              Periode {item.periode}
+                            </span>
+                          )}
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </>
+          )}
         </div>
       </section>
     </>
