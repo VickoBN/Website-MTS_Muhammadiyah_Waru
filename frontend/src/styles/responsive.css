@@ -368,16 +368,16 @@
     position: relative;
     inset: auto;
     width: 100%;
-    height: 58px;
-    padding: 0 16px;
-    flex-direction: row;
-    align-items: center;
+    height: auto;
+    padding: 12px 17px 10px;
+    flex-direction: column;
+    align-items: stretch;
     border-right: 0;
     border-bottom: 1px solid #e6ebe6;
   }
   .dash-brand {
-    padding: 0;
-    border: 0;
+    padding: 0 4px 12px;
+    border-bottom: 1px solid #edf0ed;
   }
   .dash-brand .brand-mark {
     width: 32px;
@@ -386,10 +386,29 @@
   .dash-brand b {
     font-size: 9px;
   }
-  .dash-menu-label,
-  .dash-sidebar > button,
+  .dash-menu-label {
+    display: block;
+    padding: 14px 10px 7px;
+    font-size: 9px;
+  }
+  .dash-sidebar > button {
+    display: flex;
+    min-height: 42px;
+    font-size: 12px;
+  }
   .dash-sidebar-bottom {
-    display: none;
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    margin-top: 10px;
+    padding-top: 8px;
+  }
+  .dash-sidebar-bottom > a,
+  .dash-sidebar-bottom > button {
+    flex: 1;
+    height: 36px;
+    padding-inline: 8px;
+    font-size: 11px;
   }
   .dash-main {
     width: 100%;
@@ -565,7 +584,8 @@
   .dash-metrics {
     gap: 8px;
   }
-  .dash-metrics > div {
+  .dash-metrics > div,
+  .dash-metrics > button {
     padding: 12px;
   }
   .dash-metrics > div > span {

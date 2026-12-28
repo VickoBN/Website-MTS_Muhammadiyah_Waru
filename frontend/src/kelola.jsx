@@ -476,13 +476,18 @@ export function DashboardPage() {
                   <b>{news.loading ? "—" : rows(news.data).length}</b>
                   <small>Semua status</small>
                 </div>
-                <div>
+                <button
+                  type="button"
+                  className="dash-metric dash-metric-link"
+                  onClick={() => setTab("pesan")}
+                  aria-label={`Buka pesan masuk, ${unread} pesan belum dibaca`}
+                >
                   <span>
                     <Bell size={18} /> Pesan belum dibaca
                   </span>
                   <b>{messages.loading ? "—" : unread}</b>
                   <small>Dari pengunjung website</small>
-                </div>
+                </button>
                 <div>
                   <span>
                     <LayoutDashboard size={18} /> Portal
