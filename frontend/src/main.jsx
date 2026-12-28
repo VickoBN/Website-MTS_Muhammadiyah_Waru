@@ -247,49 +247,52 @@ function Footer({ profile }) {
             </a>
           </div>
         </div>
+
+        {/* Alamat */}
         <div>
-          <h3>Jelajahi</h3>
-          {links.slice(1).map(([name, href]) => (
-            <a className="footer-link" key={href} href={href}>
-              {name}
-            </a>
-          ))}
-        </div>
-        <div>
-          <h3>Hubungi kami</h3>
+          <h3>Alamat</h3>
           <p className="foot-contact">
             <MapPin size={16} />
-            {profile.alamat}
+            <span>{profile.alamat}</span>
           </p>
+        </div>
+
+        {/* Hubungi kami */}
+        <div>
+          <h3>Hubungi kami</h3>
           {profile.telepon && (
-            <p className="foot-contact">
+            <a className="foot-contact" href={`tel:${profile.telepon}`}>
               <Phone size={16} />
-              {profile.telepon}
-            </p>
+              <span>{profile.telepon}</span>
+            </a>
           )}
           {profile.email && (
-            <p className="foot-contact">
+            <a className="foot-contact" href={`mailto:${profile.email}`}>
               <Mail size={16} />
-              {profile.email}
-            </p>
+              <span>{profile.email}</span>
+            </a>
           )}
         </div>
+
+        {/* Informasi tugas kuliah + Tombol Portal Pengelola */}
         <div className="footer-note">
-          <span className="eyebrow">MADRASAH BERKEMAJUAN</span>
-          <p>Belajar hari ini, tumbuh menjadi pemimpin esok hari.</p>
-          <a href="/profil">
-            Kenali madrasah kami <ChevronRight size={15} />
+          <h3>Informasi</h3>
+          <p className="footer-info-text">
+            Website ini dibuat untuk tugas kuliah Pemograman Web berbasis
+            Framework, bukan website resmi PCM.
+          </p>
+          <a href="/masuk" className="footer-portal-btn">
+            <span>Portal Pengelola</span>
+            <ArrowRight size={15} />
           </a>
         </div>
       </div>
+
       <div className="footer-bottom wrap">
         <span>
           © {new Date().getFullYear()} {profile.nama}. Hak cipta dilindungi.
         </span>
-        <a href="/masuk">
-          Portal pengelola <ArrowUpRight size={13} />
-        </a>
-        <span>Dikembangkan dengan semangat berkemajuan</span>
+        <span>Terakreditasi B (Baik)</span>
       </div>
     </footer>
   );

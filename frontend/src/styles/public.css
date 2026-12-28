@@ -1262,3 +1262,44 @@
     height: 260px;
   }
 }
+
+/* TOMBOL PORTAL PENGELOLA DI FOOTER (GAYA PIL PUTIH) */
+.footer-portal-btn {
+  margin-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #f8f7f3; /* Putih hangat seperti tombol Lihat agenda */
+  color: #0b4a36 !important; /* Hijau tua solid seperti teks Lihat agenda */
+  opacity: 1 !important;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 11px 22px;
+  border-radius: 999px;
+  text-decoration: none;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.footer-portal-btn span,
+.footer-portal-btn svg {
+  color: #0b4a36 !important;
+  stroke: #0b4a36 !important;
+  opacity: 1 !important;
+}
+
+.footer-portal-btn:hover {
+  background: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+.footer-info-text {
+  font-size: 11px !important;
+  line-height: 1.7 !important;
+  color: #b1c2b5 !important;
+  font-family: inherit !important;
+  margin: 0 0 16px !important;
+}
