@@ -157,9 +157,6 @@ export function HomePage({ profile }) {
             </span>
           </div>
         </div>
-        <div className="hero-index">
-          01 <span /> 04
-        </div>
       </section>
 
       <section className="stats-strip">

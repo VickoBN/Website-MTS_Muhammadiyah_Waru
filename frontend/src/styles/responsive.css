@@ -194,11 +194,8 @@
     max-width: 340px;
   }
   .hero-signature {
-    display: none;
-  }
-  .hero-index {
-    left: 19px;
-    bottom: 25px;
+    bottom: 22px;
+    font-size: 13px;
   }
   .stats-inner {
     min-height: auto;
