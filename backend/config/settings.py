@@ -67,10 +67,11 @@ if os.environ.get('AWS_STORAGE_BUCKET_NAME'):
         'OPTIONS': {
             'bucket_name': os.environ['AWS_STORAGE_BUCKET_NAME'],
             'endpoint_url': os.environ['AWS_S3_ENDPOINT_URL'],
-            'region_name': os.environ.get('AWS_S3_REGION_NAME', ''),
+            'region_name': os.environ.get('AWS_S3_REGION_NAME', 'eu-west-1'),
             'access_key': os.environ['AWS_ACCESS_KEY_ID'],
             'secret_key': os.environ['AWS_SECRET_ACCESS_KEY'],
             'custom_domain': os.environ['MEDIA_PUBLIC_DOMAIN'],
+            'signature_version': 's3v4',
             'querystring_auth': False,
             'file_overwrite': False,
         },
