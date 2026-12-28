@@ -365,15 +365,23 @@
     display: block;
   }
   .dash-sidebar {
-    position: relative;
-    inset: auto;
-    width: 100%;
+    display: none;
+    position: fixed;
+    inset: 64px 12px auto auto;
+    width: min(280px, calc(100vw - 24px));
     height: auto;
-    padding: 12px 17px 10px;
+    max-height: calc(100dvh - 76px);
+    overflow-y: auto;
+    padding: 14px 14px 12px;
     flex-direction: column;
     align-items: stretch;
-    border-right: 0;
-    border-bottom: 1px solid #e6ebe6;
+    border: 1px solid #e6ebe6;
+    border-radius: 5px;
+    box-shadow: 0 12px 36px rgba(23, 59, 38, 0.16);
+    z-index: 50;
+  }
+  .dash-sidebar.workspace-open {
+    display: flex;
   }
   .dash-brand {
     padding: 0 4px 12px;
@@ -406,7 +414,7 @@
   .dash-sidebar-bottom > a,
   .dash-sidebar-bottom > button {
     flex: 1;
-    height: 36px;
+    height: 42px;
     padding-inline: 8px;
     font-size: 11px;
   }
@@ -415,25 +423,38 @@
     margin: 0;
   }
   .dash-top {
-    position: absolute;
-    right: 0;
-    top: 0;
+    position: relative;
     height: 58px;
+    justify-content: space-between;
     border: 0;
-    background: transparent;
+    background: #fff;
     padding: 0 15px;
+  }
+  .dash-mobile-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    color: #718675;
+  }
+  .mobile-workspace-toggle {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid #dfe7df;
+    border-radius: 6px;
+    background: #fff;
+    color: #315c43;
+    cursor: pointer;
+  }
+  .mobile-workspace-toggle:focus-visible {
+    outline: 2px solid #6c9b75;
+    outline-offset: 2px;
   }
   .dash-top-note {
     display: none;
-  }
-  .mobile-logout {
-    display: grid;
-    place-items: center;
-    width: 34px;
-    height: 34px;
-    border: 1px solid #e4e9e4;
-    background: #fff;
-    color: #a35c53;
   }
   .dash-content {
     padding: 30px 17px;
@@ -588,12 +609,14 @@
   .dash-metrics > button {
     padding: 12px;
   }
-  .dash-metrics > div > span {
+  .dash-metrics > div > span,
+  .dash-metrics > button > span {
     font-size: 10px;
     line-height: 1.4;
     align-items: flex-start;
   }
-  .dash-metrics > div > span svg { flex: 0 0 auto; }
+  .dash-metrics > div > span svg,
+  .dash-metrics > button > span svg { flex: 0 0 auto; }
   .dash-metrics b {
     font-size: 20px;
   }

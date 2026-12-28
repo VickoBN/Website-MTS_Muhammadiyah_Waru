@@ -258,7 +258,7 @@
   border-radius: 50%;
 }
 .dash-mobile-brand,
-.mobile-logout {
+.mobile-workspace-toggle {
   display: none;
 }
 .dash-content {
@@ -290,7 +290,8 @@
   gap: 13px;
   margin-bottom: 23px;
 }
-.dash-metrics > div {
+.dash-metrics > div,
+.dash-metrics > .dash-metric-link {
   background: #fff;
   border: 1px solid #e9ede9;
   padding: 22px 24px;
@@ -301,6 +302,7 @@
 .dash-metric-link {
   appearance: none;
   width: 100%;
+  min-width: 0;
   color: inherit;
   font: inherit;
   text-align: left;
@@ -314,7 +316,8 @@
   outline: 2px solid #9db9a1;
   outline-offset: 2px;
 }
-.dash-metrics > div > span {
+.dash-metrics > div > span,
+.dash-metric-link > span {
   display: flex;
   align-items: center;
   gap: 7px;

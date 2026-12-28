@@ -11,6 +11,7 @@ import {
   LayoutDashboard,
   LogOut,
   Mail,
+  Menu,
   Plus,
   Search,
   Trash2,
@@ -301,6 +302,7 @@ function NewsEditor({ item, close, saved }) {
 export function DashboardPage() {
   useJudul("Dashboard pengelola");
   const [tab, setTab] = useState("berita");
+  const [workspaceOpen, setWorkspaceOpen] = useState(false);
   const [editor, setEditor] = useState(null);
   const [notice, setNotice] = useState("");
   const [search, setSearch] = useState("");
@@ -368,7 +370,10 @@ export function DashboardPage() {
 
   return (
     <div className="dashboard">
-        <aside className="dash-sidebar">
+        <aside
+          id="mobile-workspace-menu"
+          className={`dash-sidebar ${workspaceOpen ? "workspace-open" : ""}`}
+        >
         <a href="/" className="dash-brand">
           <img
             src="/Muhammadiyah.svg"
@@ -389,14 +394,20 @@ export function DashboardPage() {
         <div className="dash-menu-label">RUANG KERJA</div>
         <button
           className={tab === "berita" ? "selected" : ""}
-          onClick={() => setTab("berita")}
+          onClick={() => {
+            setTab("berita");
+            setWorkspaceOpen(false);
+          }}
         >
           <FileText />
           Berita
         </button>
         <button
           className={tab === "pesan" ? "selected" : ""}
-          onClick={() => setTab("pesan")}
+          onClick={() => {
+            setTab("pesan");
+            setWorkspaceOpen(false);
+          }}
         >
           <Mail />
           Pesan masuk
@@ -407,7 +418,7 @@ export function DashboardPage() {
           <a href="/" target="_blank" rel="noreferrer">
             <ArrowUpRight size={16} /> Lihat website
           </a>
-          <button onClick={logout}>
+          <button onClick={logout} aria-label="Keluar dari portal">
             <LogOut />
             Keluar
           </button>
@@ -426,8 +437,15 @@ export function DashboardPage() {
           <span className="dash-top-note">
             <span className="online-dot" /> Mode pengelola
           </span>
-          <button className="mobile-logout" onClick={logout}>
-            <LogOut size={17} />
+          <button
+            type="button"
+            className="mobile-workspace-toggle"
+            aria-label={workspaceOpen ? "Tutup ruang kerja" : "Buka ruang kerja"}
+            aria-controls="mobile-workspace-menu"
+            aria-expanded={workspaceOpen}
+            onClick={() => setWorkspaceOpen((open) => !open)}
+          >
+            {workspaceOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
         </header>
 
