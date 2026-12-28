@@ -6,8 +6,8 @@
 
 | Nama | NIM | Peran |
 | --- | --- | --- |
-| [ISI NAMA ANGGOTA 1] | [ISI NIM] | Frontend |
-| [ISI NAMA ANGGOTA 2 jika berdua] | [ISI NIM jika berdua] | Backend |
+| Robby Arroyan Nur Hakim | L200240012 | Frontend |
+| Vicko Bahtiar Nurrahmat | L200240033 | Backend |
 
 ## PRM/AUM yang dipilih
 
@@ -34,10 +34,10 @@
 | Sejarah status | Status “Disamakan” berdasarkan SK Kanwil Departemen Agama Jawa Tengah No. Wk/5a/PP.005/840/2000 tanggal 12 Maret 2000 |
 | Data siswa | 204 siswa pada pembaruan 11 November 2019 |
 
-**Visi:** “Bertaqwa, Cerdas, Trampil, Disiplin, Sehat, Berwawasan Lingkungan dan Cinta Tanah Air”.
+**Visi:** 
+“Bertaqwa, Cerdas, Trampil, Disiplin, Sehat, Berwawasan Lingkungan dan Cinta Tanah Air”.
 
 **Misi:**
-
 1. Meningkatkan ketaqwaan serta terbentuknya jiwa dan perilaku islami.
 2. Mengembangkan Pembelajaran Aktif, Inovatif, Kreatif, Menyenangkan dan Islami (PAIKEMI).
 3. Meningkatkan mutu pendidikan di bidang akademik dan non akademik.
@@ -75,8 +75,6 @@ Sumber berita/prestasi yang dicatat pada seed proyek:
 | Juara 3 Bulutangkis KejurKab Sukoharjo | [Instagram](https://www.instagram.com/reel/Dd-uClipDht/) |
 | Juara 1 KejurKab Sukoharjo | [Instagram](https://www.instagram.com/reel/Dd6nvsMpmbH/) |
 
-Pencantuman data dalam dokumen atau tautan sumber tidak dengan sendirinya membuktikan izin publikasi. Catat nama pengurus dan bentuk izin setelah dikonfirmasi.
-
 ## Kode yang digunakan ulang dari Tugas 1
 
 Belum ada sumber atau berkas Tugas 1 yang tersedia di repository ini untuk diverifikasi. Jika ada kode yang digunakan ulang, lengkapi tabel berikut dengan berkas asal dan perubahan yang dilakukan. Jika tidak ada, ganti baris menjadi **Tidak ada kode Tugas 1 yang digunakan ulang.**
@@ -89,10 +87,8 @@ Belum ada sumber atau berkas Tugas 1 yang tersedia di repository ini untuk diver
 
 | Anggota | Kontribusi |
 | --- | --- |
-| [ISI NAMA ANGGOTA 1] | Frontend React/Vite: layout responsif, routing halaman publik, integrasi API, autentikasi staf, dashboard berita/pesan, styling, dan dokumentasi frontend. Sesuaikan dengan pekerjaan aktual. |
-| [ISI NAMA ANGGOTA 2 jika berdua] | Backend Django REST Framework: model, endpoint API, autentikasi, database, deployment backend, dan dokumentasi backend. Sesuaikan dengan pekerjaan aktual. |
-
-Jika dikerjakan sendiri, hapus baris anggota kedua dan tulis kontribusi aktual.
+| Robby Arroyan Nur Hakim | Frontend React/Vite: layout responsif, routing halaman publik, integrasi API, autentikasi staf, dashboard berita/pesan, styling, dan dokumentasi frontend. |
+| Vicko Bahtiar Nurrahmat | Backend Django REST Framework: model, endpoint API, autentikasi, database, deployment backend, dan dokumentasi backend. |
 
 ## Arsitektur
 
