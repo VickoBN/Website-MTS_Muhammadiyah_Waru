@@ -1405,3 +1405,246 @@ body:has(.dashboard) .editor-modal {
   line-height: 1.25;
   white-space: nowrap;
 }
+
+/* =========================================================
+   DETAIL BERITA (KOTAK DI TENGAH LAYAR)
+   ========================================================= */
+.news-detail-wrap {
+  width: 100%;
+  padding: 40px 20px 80px;
+  display: flex;
+  justify-content: center;
+}
+
+.news-detail-card {
+  width: 100%;
+  max-width: 900px;
+  background: #f3f5f4;
+  border: 1px solid #e2e8e4;
+  border-radius: 24px;
+  padding: 44px 48px 52px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+}
+
+.news-detail-eyebrow {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #005b3b;
+  margin-bottom: 14px;
+}
+
+.news-detail-title {
+  font-size: clamp(26px, 3.8vw, 40px);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: #111815;
+  margin: 0 0 16px;
+}
+
+.news-detail-summary {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #5c6b64;
+  margin: 0 0 28px;
+}
+
+.news-detail-cover {
+  width: 100%;
+  max-height: 520px;
+  object-fit: cover;
+  border-radius: 16px;
+  display: block;
+  margin-bottom: 32px;
+}
+
+.news-detail-body {
+  max-width: 100%;
+  margin-bottom: 0;
+}
+
+.news-detail-body p {
+  font-size: 15px;
+  line-height: 1.85;
+  color: #2f3b35;
+}
+
+@media (max-width: 640px) {
+  .news-detail-wrap {
+    padding: 20px 14px 56px;
+  }
+
+  .news-detail-card {
+    padding: 24px 20px 32px;
+    border-radius: 16px;
+  }
+}
+
+/* =========================================================
+   3 AGENDA TERBARU DI BERANDA
+   ========================================================= */
+.agenda-band-heading {
+  margin-bottom: 28px;
+}
+
+.agenda-band-heading h2 {
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+
+.agenda-band-heading > div > p {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.agenda-home-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.agenda-home-card {
+  display: flex;
+  flex-direction: column;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 16px;
+  padding: 24px;
+  color: #ffffff;
+  text-decoration: none;
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.agenda-home-card:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.agenda-home-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  color: #c7d8b4;
+  margin-bottom: 12px;
+}
+
+.agenda-home-card h3 {
+  font: 700 17px/1.4 var(--serif);
+  color: #ffffff;
+  margin: 0 0 10px;
+}
+
+.agenda-home-loc {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.75);
+  margin: 0 0 18px;
+}
+
+.agenda-home-link {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #f5f6ef;
+}
+
+.agenda-home-empty {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 13px;
+  margin: 0;
+}
+
+/* Responsif untuk Tablet & HP */
+@media (max-width: 960px) {
+  .agenda-home-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .agenda-home-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================================
+   PEMISAH AGENDA AKAN DATANG & SUDAH TERLAKSANA
+   ========================================================= */
+.agenda-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 52px;
+}
+
+.agenda-group-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.agenda-group-header h2 {
+  font: 700 20px var(--serif);
+  color: #1c3327;
+  margin: 0;
+}
+
+.agenda-count {
+  background: #eaf1ec;
+  color: #005b3b;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.agenda-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.agenda-title-row h2 {
+  margin: 0;
+}
+
+.agenda-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.agenda-badge.upcoming {
+  background: #e6f4ec;
+  color: #005b3b;
+}
+
+.agenda-badge.past {
+  background: #f0f2f0;
+  color: #6b7670;
+}
+
+/* Membuat agenda yang sudah lewat tampil sedikit lebih tenang */
+.agenda-item.agenda-past {
+  opacity: 0.8;
+}
+
+.agenda-item.agenda-past .agenda-date {
+  background: #f1f2f0;
+  color: #6b7670;
+}

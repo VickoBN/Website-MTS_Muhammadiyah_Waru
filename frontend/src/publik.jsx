@@ -242,29 +242,48 @@ export function HomePage({ profile }) {
       </section>
 
       <section className="cta-band">
-        <div className="wrap cta-inner">
-          <div>
-            <span className="eyebrow">AGENDA MADRASAH</span>
-            {agenda.loading ? (
-              <h2>Menyiapkan ruang untuk berjumpa…</h2>
-            ) : contentOf(agenda.data)[0] ? (
-              <>
-                <h2>{contentOf(agenda.data)[0].nama_kegiatan}</h2>
-                <p>
-                  <CalendarDays size={16} />
-                  {dateFormat(contentOf(agenda.data)[0].waktu_mulai)}{" "}
-                  {contentOf(agenda.data)[0].tempat
-                    ? `· ${contentOf(agenda.data)[0].tempat}`
-                    : ""}
-                </p>
-              </>
-            ) : (
-              <h2>Agenda yang akan datang.</h2>
-            )}
+        <div className="wrap">
+          <div className="section-heading agenda-band-heading">
+            <div>
+              <span className="eyebrow">AGENDA MADRASAH</span>
+              <h2>Agenda Terdekat</h2>
+              <p>Kegiatan dan acara terbaru di MTs Muhammadiyah Waru.</p>
+            </div>
+            <a className="btn btn-light" href="/agenda">
+              Lihat semua agenda <ArrowRight size={16} />
+            </a>
           </div>
-          <a className="btn btn-light" href="/agenda">
-            Lihat agenda <ArrowRight size={16} />
-          </a>
+
+          {agenda.loading ? (
+            <Loading />
+          ) : contentOf(agenda.data).length > 0 ? (
+            <div className="agenda-home-grid">
+              {contentOf(agenda.data)
+                .slice(0, 3)
+                .map((item) => (
+                  <a href="/agenda" className="agenda-home-card" key={item.id}>
+                    <div className="agenda-home-date">
+                      <CalendarDays size={15} />
+                      <span>{dateFormat(item.waktu_mulai)}</span>
+                    </div>
+                    <h3>{item.nama_kegiatan}</h3>
+                    {item.tempat && (
+                      <p className="agenda-home-loc">
+                        <MapPin size={14} />
+                        <span>{item.tempat}</span>
+                      </p>
+                    )}
+                    <span className="agenda-home-link">
+                      Lihat detail <ArrowRight size={14} />
+                    </span>
+                  </a>
+                ))}
+            </div>
+          ) : (
+            <p className="agenda-home-empty">
+              Belum ada agenda terbaru saat ini.
+            </p>
+          )}
         </div>
       </section>
     </>
@@ -601,30 +620,33 @@ export function NewsDetailPage({ slug }) {
   if (q.error) return <ErrorBox message={q.error} />;
 
   return (
-    <>
-      <PageIntro
-        eyebrow={`BERITA · ${dateFormat(q.data.tanggal_terbit)}`}
-        title={q.data.judul}
-        text={q.data.ringkasan}
-      />
-      <article className="article wrap">
+    <section className="news-detail-wrap">
+      <article className="news-detail-card">
+        <span className="news-detail-eyebrow">
+          BERITA · {dateFormat(q.data.tanggal_terbit).toUpperCase()}
+        </span>
+
+        <h1 className="news-detail-title">{q.data.judul}</h1>
+
+        {q.data.ringkasan && (
+          <p className="news-detail-summary">{q.data.ringkasan}</p>
+        )}
+
         {q.data.gambar_sampul && (
           <img
-            className="article-cover"
+            className="news-detail-cover"
             src={mediaUrl(q.data.gambar_sampul)}
             alt={q.data.judul}
           />
         )}
-        <div className="prose">
+
+        <div className="prose news-detail-body">
           {(q.data.isi || "").split("\n").map((p, i) => (
             <p key={i}>{p}</p>
           ))}
         </div>
-        <a href="/berita" className="text-link">
-          ← Kembali ke berita
-        </a>
       </article>
-    </>
+    </section>
   );
 }
 
@@ -632,12 +654,62 @@ export function AgendaPage() {
   useJudul("Agenda");
   const q = useApi("/api/agenda/");
 
+  const now = new Date();
+  const items = contentOf(q.data);
+
+  // Pisahkan agenda berdasarkan waktu sekarang
+  const agendaAkanDatang = items.filter(
+    (item) => new Date(item.waktu_mulai) >= now
+  );
+  const agendaTerlaksana = items.filter(
+    (item) => new Date(item.waktu_mulai) < now
+  );
+
+  const renderAgendaItem = (item, isPast = false) => (
+    <article
+      className={`agenda-item ${isPast ? "agenda-past" : ""}`}
+      key={item.id}
+    >
+      <div className="agenda-date">
+        <strong>
+          {new Date(item.waktu_mulai).toLocaleDateString("id-ID", {
+            day: "2-digit",
+          })}
+        </strong>
+        <span>
+          {new Date(item.waktu_mulai).toLocaleDateString("id-ID", {
+            month: "short",
+            year: "numeric",
+          })}
+        </span>
+      </div>
+      <div className="agenda-info">
+        <div className="agenda-title-row">
+          <h2>{item.nama_kegiatan}</h2>
+          <span
+            className={`agenda-badge ${isPast ? "past" : "upcoming"}`}
+          >
+            {isPast ? "Sudah terlaksana" : "Akan datang"}
+          </span>
+        </div>
+        {item.keterangan && <p>{item.keterangan}</p>}
+        {item.tempat && (
+          <span>
+            <MapPin size={15} />
+            {item.tempat}
+          </span>
+        )}
+      </div>
+      <CalendarDays className="agenda-icon" />
+    </article>
+  );
+
   return (
     <>
       <PageIntro
-        eyebrow="Agenda Madrasah"
-        title="Protal Agenda."
-        text="Agenda yang akan datang."
+        eyebrow="AGENDA MADRASAH"
+        title="Portal Agenda."
+        text="Jadwal kegiatan yang akan datang dan yang telah terlaksana di MTs Muhammadiyah Waru."
       />
       <section className="section wrap">
         {q.loading ? (
@@ -645,35 +717,40 @@ export function AgendaPage() {
         ) : q.error ? (
           <ErrorBox message={q.error} />
         ) : (
-          <div className="agenda-list">
-            {contentOf(q.data).map((item) => (
-              <article className="agenda-item" key={item.id}>
-                <div className="agenda-date">
-                  <strong>
-                    {new Date(item.waktu_mulai).toLocaleDateString("id-ID", {
-                      day: "2-digit",
-                    })}
-                  </strong>
-                  <span>
-                    {new Date(item.waktu_mulai).toLocaleDateString("id-ID", {
-                      month: "short",
-                      year: "numeric",
-                    })}
-                  </span>
+          <div className="agenda-sections">
+            {/* Bagian 1: Akan Datang */}
+            <div className="agenda-group">
+              <div className="agenda-group-header">
+                <h2>Agenda Akan Datang</h2>
+                <span className="agenda-count">{agendaAkanDatang.length}</span>
+              </div>
+              {agendaAkanDatang.length > 0 ? (
+                <div className="agenda-list">
+                  {agendaAkanDatang.map((item) => renderAgendaItem(item, false))}
                 </div>
-                <div className="agenda-info">
-                  <h2>{item.nama_kegiatan}</h2>
-                  {item.keterangan && <p>{item.keterangan}</p>}
-                  {item.tempat && (
-                    <span>
-                      <MapPin size={15} />
-                      {item.tempat}
-                    </span>
-                  )}
+              ) : (
+                <div className="empty-state">
+                  Belum ada agenda yang akan datang.
                 </div>
-                <CalendarDays className="agenda-icon" />
-              </article>
-            ))}
+              )}
+            </div>
+
+            {/* Bagian 2: Sudah Terlaksana */}
+            <div className="agenda-group">
+              <div className="agenda-group-header">
+                <h2>Agenda Sudah Terlaksana</h2>
+                <span className="agenda-count">{agendaTerlaksana.length}</span>
+              </div>
+              {agendaTerlaksana.length > 0 ? (
+                <div className="agenda-list">
+                  {agendaTerlaksana.map((item) => renderAgendaItem(item, true))}
+                </div>
+              ) : (
+                <div className="empty-state">
+                  Belum ada riwayat agenda yang sudah terlaksana.
+                </div>
+              )}
+            </div>
           </div>
         )}
       </section>
