@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+﻿import React, { useState } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -146,17 +146,14 @@ export function HomePage({ profile }) {
               <a className="btn btn-light" href="/profil">
                 Kenali madrasah <ArrowRight size={16} />
               </a>
-              <a className="hero-secondary" href="/kontak">
-                Informasi pendaftaran <ArrowUpRight size={16} />
-              </a>
             </div>
           </div>
           <div className="hero-signature">
-            <span className="hero-mark">✦</span>
+            <span className="hero-mark"></span>
             <span>
-              Menuntun langkah.
+              Terakreditasi B (Baik).
               <br />
-              <b>Menghidupkan cita.</b>
+              <b>Muhammadiyah.</b>
             </span>
           </div>
         </div>
@@ -182,58 +179,14 @@ export function HomePage({ profile }) {
               </span>
             </div>
           ))}
-          <div className="stat-motto">
-            <Sparkles size={18} />
-            <span>
-              Tumbuh bersama,
-              <br />
-              <b>berdampak untuk sesama.</b>
-            </span>
-          </div>
-        </div>
-      </section>
-
-      <section className="section wrap intro-section">
-        <div className="intro-label">
-          <span className="eyebrow">SELAMAT DATANG</span>
-          <span className="vertical-note">
-            MTs MUHAMMADIYAH WARU · SEJAK 1968 UNTUK MASA DEPAN
-          </span>
-        </div>
-        <div className="intro-copy">
-          <h2>
-            Pendidikan yang menumbuhkan{" "}
-            <em>lebih dari sekadar pengetahuan.</em>
-          </h2>
-          <p>{profile.tentang}</p>
-          <a className="text-link" href="/profil">
-            Cerita tentang kami <ArrowRight size={16} />
-          </a>
-          <div className="values-row">
-            <div>
-              <BookOpen />
-              <span>
-                <b>Ilmu yang bermakna</b>
-                <small>Belajar dengan rasa ingin tahu</small>
-              </span>
-            </div>
-            <div>
-              <Users />
-              <span>
-                <b>Karakter yang kuat</b>
-                <small>Tumbuh dalam nilai dan kepedulian</small>
-              </span>
-            </div>
-          </div>
         </div>
       </section>
 
       <section className="section soft-section">
         <div className="wrap">
           <SectionHeading
-            eyebrow="YANG KAMI HADIRKAN"
-            title="Ruang untuk terus bertumbuh."
-            text="Temukan layanan dan program yang mendukung perjalanan belajar."
+            title="Program kelas"
+            text="MTs Muhammadiyah Waru memiliki program yang dapat menunjang kemajuan siswa. Program ini dibentuk bertujuan untuk menambah bakat dan meningkatkan skill dalam kemajuan teknologi kedepan. Program ini diantaranya :"
             href="/layanan"
           />
           <div className="service-grid">
@@ -272,9 +225,8 @@ export function HomePage({ profile }) {
 
       <section className="section wrap">
         <SectionHeading
-          eyebrow="KABAR MADRASAH"
-          title="Cerita yang terus bergerak."
-          text="Kabar, prestasi, dan momen dari keluarga besar madrasah."
+          title="Berita"
+          text="berita terbaru dari MTs Muhammadiyah Waru."
           href="/berita"
         />
         <div className="news-grid">
@@ -307,7 +259,7 @@ export function HomePage({ profile }) {
                 </p>
               </>
             ) : (
-              <h2>Selalu ada hal baik yang sedang disiapkan.</h2>
+              <h2>Agenda yang akan datang.</h2>
             )}
           </div>
           <a className="btn btn-light" href="/agenda">
@@ -335,11 +287,6 @@ export function ProfilePage({ profile }) {
 
   return (
     <>
-      <PageIntro
-        eyebrow="TENTANG KAMI"
-        title="Tumbuh bersama nilai, melangkah menuju masa depan."
-        text={profile.tagline}
-      />
       <section className="section wrap profile-layout">
         <div className="profile-image">
           <img
@@ -365,14 +312,14 @@ export function ProfilePage({ profile }) {
           <h3>Visi</h3>
           <p>{profile.visi}</p>
           <h3>Misi</h3>
-          <ul>
+          <ol style={{ listStyle: "decimal", paddingLeft: "1.5rem" }}>
             {(profile.misi || "")
               .split("\n")
               .filter(Boolean)
               .map((line, i) => (
                 <li key={i}>{line}</li>
               ))}
-          </ul>
+          </ol>
         </div>
       </section>
 

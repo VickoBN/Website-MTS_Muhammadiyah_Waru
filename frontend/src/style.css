@@ -2,3 +2,24 @@
 @import "./styles/public.css";
 @import "./styles/admin.css";
 @import "./styles/responsive.css";
+
+/* Ratakan kanan-kiri dan perlebar paragraf deskripsi Program kelas */
+.section-head p,
+.section-head-copy p {
+  text-align: justify;
+  max-width: 720px; /* Ubah angka ini jika ingin lebih lebar lagi */
+}
+
+/* Kurangi jarak kosong di atas section Program kelas */
+.section {
+  padding-top: 40px !important;
+  padding-bottom: 48px !important;
+}
+
+/* Tampilkan nomor 1, 2, 3 pada daftar Misi */
+ol.mission-list,
+.vision-card ol,
+.mission-card ol {
+  list-style: decimal !important;
+  padding-left: 1.5rem !important;
+}
