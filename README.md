@@ -1,7 +1,4 @@
 ﻿# Website MTs Muhammadiyah Waru
-
-> **Catatan pengisian:** lengkapi bagian bertanda `[ISI ...]` sebelum README ini dikumpulkan. Informasi izin, identitas anggota, domain produksi, dan DNS belum disebutkan di sumber yang tersedia.
-
 ## Identitas anggota
 
 | Nama | NIM | Peran |
@@ -35,9 +32,11 @@
 | Data siswa | 204 siswa pada pembaruan 11 November 2019 |
 
 **Visi:** 
+
 “Bertaqwa, Cerdas, Trampil, Disiplin, Sehat, Berwawasan Lingkungan dan Cinta Tanah Air”.
 
 **Misi:**
+
 1. Meningkatkan ketaqwaan serta terbentuknya jiwa dan perilaku islami.
 2. Mengembangkan Pembelajaran Aktif, Inovatif, Kreatif, Menyenangkan dan Islami (PAIKEMI).
 3. Meningkatkan mutu pendidikan di bidang akademik dan non akademik.
@@ -49,7 +48,7 @@
 
 Program yang tercantum: Reguler, Tahfidz, dan Multimedia. Fasilitas yang tercantum meliputi 12 ruang kelas, kantor, mushola, ruang BK, kamar mandi putra/putri, lapangan futsal dan voli, laboratorium komputer, ruang TU, ruang kepala, kamar mandi guru, koperasi, UKS, dan parkir.
 
-Pengurus inti yang disebut dalam dokumen:
+Pengurus inti:
 
 | Jabatan | Nama |
 | --- | --- |
