@@ -45,9 +45,14 @@ export function LoginPage({ onLogin }) {
       token.set(result.access, result.refresh);
       onLogin();
     } catch (error) {
+      const message = String(error.message || "");
+      const isCredentialError =
+        /no active account|credentials|username|password/i.test(message);
       setState({
         loading: false,
-        error: error.message || "Nama pengguna atau kata sandi tidak sesuai.",
+        error: isCredentialError
+          ? "Nama pengguna atau kata sandi tidak sesuai. Silakan periksa kembali." 
+          : message || "Nama pengguna atau kata sandi tidak sesuai.",
       });
     }
   };
