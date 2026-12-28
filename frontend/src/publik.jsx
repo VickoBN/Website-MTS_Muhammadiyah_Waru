@@ -244,7 +244,7 @@ export function HomePage({ profile }) {
       <section className="cta-band">
         <div className="wrap cta-inner">
           <div>
-            <span className="eyebrow">AGENDA TERDEKAT</span>
+            <span className="eyebrow">AGENDA MADRASAH</span>
             {agenda.loading ? (
               <h2>Menyiapkan ruang untuk berjumpa…</h2>
             ) : contentOf(agenda.data)[0] ? (
@@ -435,8 +435,8 @@ export function ServicesPage() {
     <>
       <PageIntro
         eyebrow="LAYANAN MADRASAH"
-        title="Dukungan untuk setiap langkah belajar."
-        text="Kenali layanan dan program yang kami siapkan untuk mendampingi perjalanan peserta didik."
+        title="Program kelas."
+        text="MTs Muhammadiyah Waru memiliki program yang dapat menunjang kemajuan siswa. Program ini dibentuk bertujuan untuk menambah bakat dan meningkatkan skill dalam kemajuan teknologi kedepan. Program ini diantaranya :"
       />
       <section className="section wrap">
         <div className="service-grid service-grid-page">
@@ -525,9 +525,9 @@ export function NewsPage() {
   return (
     <>
       <PageIntro
-        eyebrow="KABAR MADRASAH"
-        title="Cerita, kabar, dan kabar baik."
-        text="Ikuti kabar terbaru dari perjalanan keluarga besar MTs Muhammadiyah Waru."
+        eyebrow="Berita Madrasah"
+        title="Portal Berita."
+        text="berita terbaru dari MTs Muhammadiyah Waru."
       />
       <section className="section wrap">
         <form
@@ -635,9 +635,9 @@ export function AgendaPage() {
   return (
     <>
       <PageIntro
-        eyebrow="KALENDER MADRASAH"
-        title="Ruang untuk belajar dan berjumpa."
-        text="Catat kegiatan dan momen kebersamaan keluarga besar madrasah."
+        eyebrow="Agenda Madrasah"
+        title="Protal Agenda."
+        text="Agenda yang akan datang."
       />
       <section className="section wrap">
         {q.loading ? (
@@ -711,11 +711,6 @@ export function ContactPage({ profile }) {
 
   return (
     <>
-      <PageIntro
-        eyebrow="KAMI SIAP MENYAPA"
-        title="Mari mulai percakapan."
-        text="Ada pertanyaan atau ingin mengenal madrasah lebih dekat? Kirimkan pesan kepada kami."
-      />
       <section className="section wrap contact-layout">
         <div className="contact-details">
           <span className="eyebrow">HUBUNGI KAMI</span>

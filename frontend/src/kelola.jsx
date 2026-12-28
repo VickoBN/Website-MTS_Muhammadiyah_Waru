@@ -61,15 +61,15 @@ export function LoginPage({ onLogin }) {
         <div>
           <span className="eyebrow">PORTAL PENGELOLA</span>
           <h1>
-            Merawat cerita,
+            Bertaqwa, Cerdas, Trampil, Disiplin
             <br />
-            <em>menggerakkan</em>
+            <em>Sehat, berwawasan Lingkungan</em>
             <br />
-            kemajuan.
+            Cinta tanah air.
           </h1>
-          <p>Ruang kerja tim MTs Muhammadiyah Waru.</p>
+          <p>Portal Pengelola MTs Muhammadiyah Waru.</p>
         </div>
-        <span className="login-caption">MTs MUHAMMADIYAH WARU · SIDOARJO</span>
+        <span className="login-caption">MTs MUHAMMADIYAH WARU · SUKOHARJO</span>
       </div>
 
       <div className="login-side">
@@ -363,18 +363,24 @@ export function DashboardPage() {
 
   return (
     <div className="dashboard">
-      <aside className="dash-sidebar">
+        <aside className="dash-sidebar">
         <a href="/" className="dash-brand">
-          <span className="brand-mark">
-            <span>☾</span>
-            <i>✦</i>
-          </span>
-          <span>
-            <b>MTs MUWARU</b>
-            <small>PORTAL PENGELOLA</small>
+          <img
+            src="/Muhammadiyah.svg"
+            alt="Logo Muhammadiyah"
+            style={{
+              width: 40,
+              height: 40,
+              objectFit: "contain",
+              display: "block",
+              flexShrink: 0,
+            }}
+          />
+          <span className="brand-copy">
+            <strong>MTs Muhammadiyah Waru</strong>
+            <small>MTs Muhammadiyah Waru Baki Sukoharjo</small>
           </span>
         </a>
-
         <div className="dash-menu-label">RUANG KERJA</div>
         <button
           className={tab === "berita" ? "selected" : ""}
@@ -431,8 +437,8 @@ export function DashboardPage() {
               </h1>
               <p>
                 {tab === "berita"
-                  ? "Kelola kabar dan cerita yang dibagikan kepada komunitas."
-                  : "Tanggapi pertanyaan dari keluarga madrasah."}
+                  ? "Kelola kabar dan cerita yang dibagikan kepada pengunjung website."
+                  : "Tanggapi pertanyaan dari pengunjung website madrasah."}
               </p>
             </div>
             {tab === "berita" && (

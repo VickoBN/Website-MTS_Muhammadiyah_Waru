@@ -152,35 +152,37 @@ function App() {
 
   return (
     <>
-      <header className="site-header">
-        <div className="header-inner">
-          <Brand profile={profile} />
-          <nav
-            className={`main-nav ${menuOpen ? "open" : ""}`}
-            aria-label="Navigasi utama"
-          >
-            {links.map(([label, href]) => (
-              <a
-                key={href}
-                className={path === href ? "active" : ""}
-                href={href}
-              >
-                {label}
-              </a>
-            ))}
-          </nav>
-          <a className="header-cta" href="/kontak">
-            Hubungi Kami <ArrowRight size={15} />
-          </a>
-          <button
-            className="menu-toggle"
-            aria-label={menuOpen ? "Tutup menu" : "Buka menu"}
-            onClick={() => setMenuOpen(!menuOpen)}
-          >
-            {menuOpen ? <X /> : <Menu />}
-          </button>
-        </div>
-      </header>
+      {!isAdmin && (
+        <header className="site-header">
+          <div className="header-inner">
+            <Brand profile={profile} />
+            <nav
+              className={`main-nav ${menuOpen ? "open" : ""}`}
+              aria-label="Navigasi utama"
+            >
+              {links.map(([label, href]) => (
+                <a
+                  key={href}
+                  className={path === href ? "active" : ""}
+                  href={href}
+                >
+                  {label}
+                </a>
+              ))}
+            </nav>
+            <a className="header-cta" href="/kontak">
+              Hubungi Kami <ArrowRight size={15} />
+            </a>
+            <button
+              className="menu-toggle"
+              aria-label={menuOpen ? "Tutup menu" : "Buka menu"}
+              onClick={() => setMenuOpen(!menuOpen)}
+            >
+              {menuOpen ? <X /> : <Menu />}
+            </button>
+          </div>
+        </header>
+      )}
       <main>{page}</main>
       {!isAdmin && <Footer profile={profile} />}
     </>
