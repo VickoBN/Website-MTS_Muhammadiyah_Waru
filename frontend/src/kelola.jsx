@@ -391,6 +391,9 @@ export function DashboardPage() {
             <small>MTs Muhammadiyah Waru Baki Sukoharjo</small>
           </span>
         </a>
+        <div className="mobile-workspace-note">
+          <span className="online-dot" /> Mode pengelola
+        </div>
         <div className="dash-menu-label">RUANG KERJA</div>
         <button
           className={tab === "berita" ? "selected" : ""}
@@ -428,11 +431,12 @@ export function DashboardPage() {
       <section className="dash-main">
         <header className="dash-top">
           <div className="dash-mobile-brand">
-            <span className="brand-mark">
-              <span>☾</span>
-              <i>✦</i>
+            <img src="/Muhammadiyah.svg" alt="Logo MTs Muhammadiyah Waru" />
+            <span className="dash-mobile-brand-copy">
+              <strong>MTs Muhammadiyah Waru</strong>
+              <small>MTs Muhammadiyah Waru Baki Sukoharjo</small>
             </span>
-            PORTAL PENGELOLA
+
           </div>
           <span className="dash-top-note">
             <span className="online-dot" /> Mode pengelola
@@ -494,18 +498,13 @@ export function DashboardPage() {
                   <b>{news.loading ? "—" : rows(news.data).length}</b>
                   <small>Semua status</small>
                 </div>
-                <button
-                  type="button"
-                  className="dash-metric dash-metric-link"
-                  onClick={() => setTab("pesan")}
-                  aria-label={`Buka pesan masuk, ${unread} pesan belum dibaca`}
-                >
+                <div>
                   <span>
                     <Bell size={18} /> Pesan belum dibaca
                   </span>
                   <b>{messages.loading ? "—" : unread}</b>
                   <small>Dari pengunjung website</small>
-                </button>
+                </div>
                 <div>
                   <span>
                     <LayoutDashboard size={18} /> Portal

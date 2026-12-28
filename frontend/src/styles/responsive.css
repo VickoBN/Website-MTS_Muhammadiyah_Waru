@@ -91,6 +91,7 @@
   .service-card h3, .news-copy h3, .agenda-info h2 { font-size: 20px; }
   .card-date, .read-link, .pagination, .vertical-note { font-size: 13px; }
   .dash-metrics > div > span { font-size: 15px; }
+  .dash-metrics > div > span svg { width: 18px; height: 18px; }
   .dash-metrics small, .panel-heading p, .table-search input,
   td, .table-story small, .message-email, .message-meta span,
   .read-status { font-size: 14px; }
@@ -384,8 +385,17 @@
     display: flex;
   }
   .dash-brand {
+    display: none;
     padding: 0 4px 12px;
     border-bottom: 1px solid #edf0ed;
+  }
+  .mobile-workspace-note {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 2px 10px 8px;
+    color: #728075;
+    font-size: 12px;
   }
   .dash-brand .brand-mark {
     width: 32px;
@@ -433,10 +443,39 @@
   .dash-mobile-brand {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 9px;
+    min-width: 0;
+    letter-spacing: normal;
+    color: #203c2f;
+  }
+  .dash-mobile-brand > img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    flex: 0 0 auto;
+  }
+  .dash-mobile-brand-copy {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .dash-mobile-brand-copy strong {
+    overflow: hidden;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .dash-mobile-brand-copy small {
+    overflow: hidden;
+    max-width: 220px;
+    color: #879188;
     font-size: 9px;
-    letter-spacing: 0.12em;
-    color: #718675;
+    letter-spacing: 0.04em;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
   .mobile-workspace-toggle {
     display: grid;
@@ -609,14 +648,12 @@
   .dash-metrics > button {
     padding: 12px;
   }
-  .dash-metrics > div > span,
-  .dash-metrics > button > span {
+  .dash-metrics > div > span {
     font-size: 10px;
     line-height: 1.4;
     align-items: flex-start;
   }
-  .dash-metrics > div > span svg,
-  .dash-metrics > button > span svg { flex: 0 0 auto; }
+  .dash-metrics > div > span svg { flex: 0 0 auto; }
   .dash-metrics b {
     font-size: 20px;
   }

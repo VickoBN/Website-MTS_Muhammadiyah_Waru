@@ -261,6 +261,9 @@
 .mobile-workspace-toggle {
   display: none;
 }
+.mobile-workspace-note {
+  display: none;
+}
 .dash-content {
   max-width: 1840px;
   margin: auto;
@@ -290,8 +293,7 @@
   gap: 13px;
   margin-bottom: 23px;
 }
-.dash-metrics > div,
-.dash-metrics > .dash-metric-link {
+.dash-metrics > div {
   background: #fff;
   border: 1px solid #e9ede9;
   padding: 22px 24px;
@@ -299,25 +301,7 @@
   flex-direction: column;
   gap: 7px;
 }
-.dash-metric-link {
-  appearance: none;
-  width: 100%;
-  min-width: 0;
-  color: inherit;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-  transition: border-color 160ms ease, background 160ms ease;
-}
-.dash-metric-link:hover,
-.dash-metric-link:focus-visible {
-  border-color: #9db9a1;
-  background: #fbfdfb;
-  outline: 2px solid #9db9a1;
-  outline-offset: 2px;
-}
-.dash-metrics > div > span,
-.dash-metric-link > span {
+.dash-metrics > div > span {
   display: flex;
   align-items: center;
   gap: 7px;
